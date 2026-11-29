@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Your First Self-Loyalty Reset™ · The 2AM Card™ | Self-Loyalty Lab</title>
-<meta name="description" content="Fifteen minutes, done before bed. Decide now, while you are calm, what you will do at 2am. Free. Nothing you type is saved or sent.">
+<meta name="description" content="Fifteen minutes, done before bed. Decide now, while you are calm, what you will do in your hardest moment. Free. Nothing you type is saved or sent.">
 <meta property="og:title" content="The 2AM Card™ · Self-Loyalty Lab">
-<meta property="og:description" content="Decide now, while you are calm. A free card for the moment you most want to text him.">
+<meta property="og:description" content="Decide now, while you are calm. A free card for the moment you most want to text him, or give in to keep the peace.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
@@ -423,7 +423,7 @@
       <li>
         <div>
           <strong>Fill in your 2AM Card, below.</strong>
-          <span>Three plans, one person, one note to yourself. About ten minutes.</span>
+          <span>Your plans, one person, one note to yourself. About ten minutes.</span>
         </div>
       </li>
       <li>
@@ -446,7 +446,7 @@
   <section class="card-title" aria-labelledby="card-heading">
     <p class="kicker">The 2AM Card™</p>
     <h2 id="card-heading">Decide now, while you are calm.</h2>
-    <p>The moment you will need this is the moment your judgment is worst. That is not a weakness in you. It is what wanting someone does to a brain at 2am.</p>
+    <p>The moment you will need this is the moment your judgment is worst. That is not a weakness in you. It is what wanting someone, or fearing their disappointment, does to a brain at 2am.</p>
     <p>So it gets decided in advance, in daylight, by the version of you who can think.</p>
   </section>
 
@@ -454,6 +454,7 @@
     <h2 id="wave-heading">The wave</h2>
     <p>If you have stepped back from him, the longing gets <strong>louder</strong> first, not quieter.</p>
     <p>You expect relief. What arrives is a surge of wanting so strong it feels like proof you made a mistake.</p>
+    <p>Or if you have stopped saying "okay lang," the guilt gets louder first, and it feels like proof you are being difficult. That is the wave too.</p>
 
     <div class="wave" aria-hidden="true">
       <svg viewBox="0 0 560 170" role="presentation">
@@ -471,7 +472,8 @@
   </section>
 
   <section aria-labelledby="plans-heading">
-    <h2 id="plans-heading">My three plans</h2>
+    <h2 id="plans-heading">My plans</h2>
+    <p class="note">Fill in only the ones that fit your life.</p>
 
     <div class="field">
       <label for="plan1">If I want to message him, then I will</label>
@@ -487,10 +489,24 @@
       <label for="plan3">If I cannot sleep and my mind goes there, then I will</label>
       <textarea id="plan3" rows="3"></textarea>
     </div>
+
+    <div class="field">
+      <label for="plan4when">My own moment. If this happens:</label>
+      <input type="text" id="plan4when" autocomplete="off" placeholder="he sulks, he asks to borrow, his family puts me on the spot...">
+      <label for="plan4" style="margin-top:0.75rem">then I will</label>
+      <textarea id="plan4" rows="3"></textarea>
+    </div>
+
+    <div class="field">
+      <label for="plan5when">Another moment. If this happens:</label>
+      <input type="text" id="plan5when" autocomplete="off" placeholder="I'm about to say yes when I mean no, the whole house list is on me...">
+      <label for="plan5" style="margin-top:0.75rem">then I will</label>
+      <textarea id="plan5" rows="3"></textarea>
+    </div>
   </section>
 
   <section aria-labelledby="person-heading">
-    <h2 id="person-heading">The one person I text instead of him</h2>
+    <h2 id="person-heading">The one person I reach out to instead of him, or before I give in</h2>
     <div class="pair">
       <div class="field">
         <label for="pname">Name</label>
@@ -507,17 +523,18 @@
   <section aria-labelledby="me-heading">
     <h2 id="me-heading">From me, to me</h2>
     <div class="field">
-      <label for="letter" class="note" style="font-weight:400">Why I stepped back. What it cost me to stay. What I promised myself.</label>
+      <label for="letter" class="note" style="font-weight:400">Why I stepped back, or why I am choosing differently now. What it cost me to stay the same. What I promised myself.</label>
       <textarea id="letter" class="tall" rows="5"></textarea>
     </div>
   </section>
 
   <section class="truths" aria-labelledby="truths-heading">
-    <h2 id="truths-heading">Four things that are still true at 2am</h2>
+    <h2 id="truths-heading">Five things that are still true at 2am</h2>
     <p><strong>A strong bond is proof that you bonded.</strong> It is not proof that he was worthy of it.</p>
     <p><strong>Missing him is not the same as needing him back.</strong> Both can be true at once, and only one of them is a decision.</p>
     <p><strong>You are allowed to have needs.</strong> Even now. Even after all this time.</p>
     <p><strong>You have survived this exact feeling before.</strong> Every single time so far.</p>
+    <p><strong>Keeping the peace is not the same as being at peace.</strong> One costs you. The other is yours.</p>
   </section>
 
   <section class="tonight" aria-labelledby="tonight-heading">
@@ -533,7 +550,7 @@
         <input type="number" id="mood" min="0" max="10" step="1" inputmode="numeric">
       </div>
       <fieldset>
-        <legend>Did I contact him?</legend>
+        <legend>Did I contact him, or give in to the old move?</legend>
         <div class="choice">
           <label><input type="radio" name="contact" value="yes"> Yes</label>
           <label><input type="radio" name="contact" value="no"> No</label>
@@ -617,8 +634,10 @@
         "If I want to message him, then I will: " + val("plan1"),
         "If he messages me, then I will: " + val("plan2"),
         "If I cannot sleep and my mind goes there, then I will: " + val("plan3"),
+        "If " + val("plan4when") + ", then I will: " + val("plan4"),
+        "If " + val("plan5when") + ", then I will: " + val("plan5"),
         "",
-        "The one person I text instead of him: " + val("pname") + " " + val("pnum"),
+        "The one person I reach out to instead of him, or before I give in: " + val("pname") + " " + val("pnum"),
         "",
         "From me, to me: " + val("letter"),
         "",
@@ -627,8 +646,9 @@
         "Missing him is not the same as needing him back.",
         "You are allowed to have needs.",
         "You have survived this exact feeling before.",
+        "Keeping the peace is not the same as being at peace.",
         "",
-        "Tonight: slept " + val("sleep") + " hrs · mood " + val("mood") + "/10 · contacted him: " + contact(),
+        "Tonight: slept " + val("sleep") + " hrs · mood " + val("mood") + "/10 · contacted him or gave in: " + contact(),
         "",
         "If this stops being about heartbreak: 911 \u00b7 1553 or 0919 057 1553 (NCMH) \u00b7 0920-907-1717 (PNP WCPC) \u00b7 your barangay VAW Desk",
         "annalchemy.org/2am"
@@ -670,7 +690,7 @@
       var url = "https://annalchemy.org/2am";
       var data = {
         title: "The 2AM Card",
-        text: "A free card for the moment you most want to text him. Decide now, while you are calm.",
+        text: "A free card for the moment you most want to text him, or give in to keep the peace. Decide now, while you are calm.",
         url: url
       };
       if (navigator.share) {
