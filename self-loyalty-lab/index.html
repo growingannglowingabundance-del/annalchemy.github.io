@@ -78,6 +78,14 @@
   .hv12:hover, .hv12:focus-visible { background: #171417 !important; }
   .hv13:hover, .hv13:focus-visible { background: #C7A5BF !important; }
 </style>
+<style>
+  /* Hand-drawn circle on "relief": draws once when it scrolls into view. */
+  .circ { position: relative; display: inline-block; white-space: nowrap; margin: 0 0.12em; }
+  .circ svg { position: absolute; left: -16%; top: -24%; width: 132%; height: 152%; overflow: visible; pointer-events: none; }
+  .circ path { fill: none; stroke: #C7A5BF; stroke-width: 2.5; stroke-linecap: round; vector-effect: non-scaling-stroke; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.1s cubic-bezier(0.65, 0, 0.35, 1) 0.45s; }
+  .circ.drawn path { stroke-dashoffset: 0; }
+  @media (prefers-reduced-motion: reduce) { .circ path { transition: none; stroke-dashoffset: 0; } }
+</style>
 </head>
 <body>
 <div style="font-family: 'Newsreader', Georgia, serif; color: #2E1A2A; background: #FBF7F0; -webkit-font-smoothing: antialiased;">
@@ -102,7 +110,7 @@
 
       <h1 style="font-family: 'Newsreader', Georgia, serif; font-weight: 700; font-style: italic; font-size: 62px; line-height: 1.02; letter-spacing: -0.015em; margin: 0; text-wrap: pretty;">You already know better.<br>You still lose yourself.</h1>
 
-      <p style="font-size: 22px; line-height: 1.55; color: #4A3A46; max-width: 620px; margin: 30px 0 0; text-wrap: pretty;">Self-Loyalty Lab™ is a set of guides and tools for women who give more than the relationship has earned, and who want to stop without becoming cold.</p>
+      <p style="font-size: 22px; line-height: 1.55; color: #4A3A46; max-width: 620px; margin: 30px 0 0; text-wrap: pretty;">Self-Loyalty Lab™ is a set of guides and tools for women who give more than the relationship has earned. It helps you stop over-giving without turning cold or closing your heart.</p>
 
       <p style="font-family: 'Newsreader', Georgia, serif; font-style: italic; font-size: 25px; line-height: 1.4; color: #5E2A53; max-width: 620px; margin: 22px 0 0; text-wrap: pretty;">The aim is a woman who can love deeply and still recognize herself at the end of it.</p>
 
@@ -128,7 +136,9 @@
         <p style="margin: 0;">You give her good advice. Clear advice. Advice she should probably write down.</p>
         <p style="margin: 0;">Then it is your turn, and something changes.</p>
         <p style="margin: 0;">You explain a reasonable need until it comes out sounding like an apology.</p>
+        <p style="margin: 0;">You say yes when part of you means no.</p>
         <p style="margin: 0;">You give one more chance, then one more after that.</p>
+        <p style="margin: 0;">You cancel your own plans to fit his, and slowly stop seeing your friends.</p>
         <p style="margin: 0;">You tell yourself he is stressed, he is busy, he is not like that normally.</p>
         <p style="margin: 0;">You start managing his moods before you have checked your own.</p>
         <p style="margin: 0;">And later you sit there wondering the only question that actually matters.</p>
@@ -158,6 +168,7 @@
         <p style="margin: 0;">That is when a boundary you were certain about last week becomes something you are willing to discuss.</p>
         <p style="margin: 0;">Nobody warns you about that part, because it is not a knowledge problem. It is a pressure problem.</p>
         <p style="margin: 0; font-family: 'Newsreader', Georgia, serif; font-style: italic; font-size: 27px; line-height: 1.4; color: #5E2A53;">Attachment applies pressure. Standards bend under it.</p>
+        <p style="margin: 0;">Giving is not the problem. Giving against yourself, to keep the relationship safe, is.</p>
         <p style="margin: 0;">So the work is not learning what a boundary is.</p>
         <p style="margin: 0; font-weight: 500; color: #171417;">The work is staying on your own side once you are already attached.</p>
       </div>
@@ -168,11 +179,11 @@
   <!-- BLOCK 3B THE MECHANISM -->
   <div class="sllpad" style="background: #FFFFFF; border-top: 1px solid #E4D8E1; border-bottom: 1px solid #E4D8E1; padding: 88px 32px; display: flex; justify-content: center;">
     <div style="width: 100%; max-width: 860px;">
-      <div style="font-family: Archivo, sans-serif; font-size: 11px; letter-spacing: 0.24em; text-transform: uppercase; color: #5E2A53;">The mechanism</div>
+      <div style="font-family: Archivo, sans-serif; font-size: 11px; letter-spacing: 0.24em; text-transform: uppercase; color: #5E2A53;">The pattern</div>
       <h2 style="font-family: 'Playfair Display', serif; font-weight: 600; font-size: 42px; line-height: 1.12; margin: 16px 0 22px; color: #171417; text-wrap: pretty;">Why the pattern keeps repeating</h2>
-      <p style="font-size: 21px; line-height: 1.62; color: #3A2A36; margin: 0 0 16px;">He goes quiet. You feel it. You do something to make the feeling stop: you reach out, you explain yourself again, you accept a little less than you said you would.</p>
-      <p style="font-size: 21px; line-height: 1.62; color: #3A2A36; margin: 0 0 16px;"><strong>And it works.</strong> He replies. The panic drops. That is why willpower never fixed this, and why understanding it never fixed it either.</p>
-      <p style="font-family: 'Playfair Display', serif; font-size: 27px; line-height: 1.3; color: #5E2A53; margin: 0 0 20px;">You are not up against a lack of information. You are up against relief.</p>
+      <p style="font-size: 21px; line-height: 1.62; color: #3A2A36; margin: 0 0 16px;">He goes quiet. Or he asks to borrow money again. Or he wants a yes you do not feel. You feel it: the guilt, the fear of being too much, the fear of losing him. So you do something to make the feeling stop. You reach out. You explain yourself again. You say yes. You send it. You accept a little less than you said you would.</p>
+      <p style="font-size: 21px; line-height: 1.62; color: #3A2A36; margin: 0 0 16px;"><strong>And it works.</strong> The tension drops. The mood comes back. For a while, everything feels okay. That is why willpower never fixed this, and why understanding it never fixed it either.</p>
+      <p style="font-family: 'Playfair Display', serif; font-size: 27px; line-height: 1.3; color: #5E2A53; margin: 0 0 20px;">You are not up against a lack of information. You are up against <span class="circ">relief<svg viewBox="0 0 200 80" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M30 14 C70 2 160 4 186 26 C204 44 176 72 110 76 C46 80 8 64 10 42 C12 22 52 8 96 8 C120 8 140 10 152 15"/></svg></span>.</p>
       <p style="font-size: 21px; line-height: 1.62; color: #3A2A36; margin: 0 0 16px;">There is one gap in that loop where everything changes: the moment between feeling it and doing something about it. Right now those two are welded together. That moment is the Self-Loyal Pause&trade;, and every piece of this work is built to widen it.</p>
       <p style="font-family: 'Newsreader', Georgia, serif; font-style: italic; font-size: 23px; line-height: 1.4; color: #171417; margin: 0;">Your feelings are real. Your feelings are not instructions.</p>
     </div>
@@ -199,7 +210,7 @@
         <div class="rv-card" style="background: #171417; padding: 32px 28px; display: flex; flex-direction: column; gap: 14px;">
           <div style="font-family: Archivo, sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 0.2em; color: #C7A5BF;">DETACH</div>
           <div style="font-family: 'Newsreader', Georgia, serif; font-style: italic; font-size: 23px; line-height: 1.32;">"I know I need to let go, but I cannot."</div>
-          <div style="font-family: Archivo, sans-serif; font-size: 13px; line-height: 1.55; color: #A895A4;">Afterward: the no contact actually holds, including at 2am.</div>
+          <div style="font-family: Archivo, sans-serif; font-size: 13px; line-height: 1.55; color: #A895A4;">Afterward: she has a plan for the moments the pull is strongest.</div>
         </div>
         <div class="rv-card" style="background: #171417; padding: 32px 28px; display: flex; flex-direction: column; gap: 14px;">
           <div style="font-family: Archivo, sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 0.2em; color: #C7A5BF;">RETURN</div>
@@ -226,7 +237,7 @@
   <div class="sllpad" style="background: #FFFFFF; border-top: 1px solid #E4D8E1; padding: 88px 32px; display: flex; justify-content: center;">
     <div style="width: 100%; max-width: 900px;">
       <div style="font-family: Archivo, sans-serif; font-size: 11px; letter-spacing: 0.24em; text-transform: uppercase; color: #5E2A53;">Proof</div>
-      <h2 style="font-family: 'Playfair Display', serif; font-weight: 600; font-size: 42px; line-height: 1.12; margin: 16px 0 44px;">From women who bought it</h2>
+      <h2 style="font-family: 'Playfair Display', serif; font-weight: 600; font-size: 42px; line-height: 1.12; margin: 16px 0 44px;">From women who have read it</h2>
 
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 28px;">
         <div style="border-top: 2px solid #5E2A53; padding-top: 22px; display: flex; flex-direction: column; gap: 16px;">
@@ -255,7 +266,7 @@
         </div>
       </div>
 
-      <div style="font-family: Archivo, sans-serif; font-size: 13px; color: #6E5C68; margin-top: 34px;">Reviews are from verified Payhip purchases and are shared with permission.</div>
+      <div style="font-family: Archivo, sans-serif; font-size: 13px; color: #6E5C68; margin-top: 34px;">Four are from verified Payhip buyers. Two are from Founding Readers, who received early copies free in exchange for honest feedback before launch. All are shared with permission.</div>
     </div>
   </div>
 
@@ -295,18 +306,17 @@
             <div style="font-family: Archivo, sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #5E2A53;">Pathways · Protect and Choose Differently</div>
           </div>
           <div style="font-size: 20px; line-height: 1.58; color: #3A2A36;">For dating, talking stage, situationships, and new relationships. This is the one for when the attachment is starting and you can feel yourself handing over more than has been earned.</div>
-          <div style="font-size: 19px; line-height: 1.58; color: #4A3A46; padding-left: 20px; border-left: 2px solid #E4D8E1;">Inside: how to tell what has actually been demonstrated versus what you are hoping for, how much access matches how much commitment, what is reasonable to give at each stage, and worked-through scenarios so it is not just theory.</div>
+          <div style="font-size: 19px; line-height: 1.58; color: #4A3A46; padding-left: 20px; border-left: 2px solid #E4D8E1;">Inside: how to tell what has actually been demonstrated versus what you are hoping for, how much access matches how much commitment, what is reasonable to give at each stage, worked-through scenarios so it is not just theory, and fourteen scripts so you do not freeze mid-conversation.</div>
           <div style="display: flex; flex-direction: column; gap: 9px; font-family: Archivo, sans-serif; font-size: 14px; line-height: 1.5; color: #3A2A36; border-top: 1px solid #E4D8E1; padding-top: 22px;">
-            <div><span style="font-weight: 700;">English edition</span>, $29 or ₱1,699</div>
-            <div><span style="font-weight: 700;">Taglish edition</span>, $19 or ₱1,099</div>
+            <div><span style="font-weight: 700;">English edition</span>, ₱1,699</div>
+            <div style="color: #6E5C68;">Taglish edition included in the Self-Loyalty Lab System™</div>
             <div style="color: #6E5C68;">Includes 1 month of the Self-Return Assistant™</div>
             <div style="color: #6E5C68;">Personalized, watermarked PDF</div>
             <div style="color: #6E5C68;">Free preview available before you buy</div>
           </div>
-          <p style="font-family: Archivo, sans-serif; font-size: 14px; line-height: 1.6; color: #5E2A53; margin: 0 0 18px;">By tonight you will know what he has actually demonstrated, separately from what you are hoping for.</p>
+          <p style="font-family: Archivo, sans-serif; font-size: 14px; line-height: 1.6; color: #5E2A53; margin: 0 0 18px;">Tonight you can start separating what he has actually demonstrated from what you are hoping for.</p>
           <div style="display: flex; flex-wrap: wrap; gap: 12px;">
-            <a href="https://annalchemy.org/lab/bbg" target="_blank" rel="noopener" style="font-family: Archivo, sans-serif; font-size: 13px; font-weight: 600; letter-spacing: 0.09em; text-transform: uppercase; text-decoration: none; background: #5E2A53; color: #FBF7F0; padding: 17px 28px;" class="hv4">Get it in English, $29</a>
-            <a href="https://annalchemy.org/lab/bbgtg" target="_blank" rel="noopener" style="font-family: Archivo, sans-serif; font-size: 13px; font-weight: 600; letter-spacing: 0.09em; text-transform: uppercase; text-decoration: none; color: #5E2A53; border: 1px solid #5E2A53; padding: 17px 28px;" class="hv5">Get it in Taglish, $19</a>
+            <a href="https://annalchemy.org/lab/bbg" target="_blank" rel="noopener" style="font-family: Archivo, sans-serif; font-size: 13px; font-weight: 600; letter-spacing: 0.09em; text-transform: uppercase; text-decoration: none; background: #5E2A53; color: #FBF7F0; padding: 17px 28px;" class="hv4">Get it in English, ₱1,699</a>
           
           <p style="font-family: Archivo, sans-serif; font-size: 13px; line-height: 1.6; color: #6E5C68; margin: 14px 0 0;">Covered by the refund terms below &middot; free preview before you buy</p>
         </div>
@@ -320,17 +330,16 @@
           <div style="font-size: 20px; line-height: 1.58; color: #3A2A36;">For when you already know something is wrong and still cannot pull away. Also for after, when the relationship has ended and you are trying to work out how much of yourself is missing.</div>
           <div style="font-size: 19px; line-height: 1.58; color: #4A3A46; padding-left: 20px; border-left: 2px solid #E4D8E1;">Inside: the science of why letting go is physically hard, how to clear attachment fog before you make any decision, why on and off cycles are the hardest to leave, how to separate the bond you feel from an honest read of whether he is right for you, and small practices for coming back to yourself.</div>
           <div style="display: flex; flex-direction: column; gap: 9px; font-family: Archivo, sans-serif; font-size: 14px; line-height: 1.5; color: #3A2A36; border-top: 1px solid #E4D8E1; padding-top: 22px;">
-            <div><span style="font-weight: 700;">English edition</span>, $39 or ₱2,299</div>
-            <div><span style="font-weight: 700;">Taglish edition</span>, $25 or ₱1,499</div>
+            <div><span style="font-weight: 700;">English edition</span>, ₱2,299</div>
+            <div style="color: #6E5C68;">Taglish edition included in the Self-Loyalty Lab System™</div>
             <div style="color: #6E5C68;">Includes 2 months of the Self-Return Assistant™</div>
             <div style="color: #6E5C68;">Personalized, watermarked PDF</div>
             <div style="color: #6E5C68;">Free preview available before you buy</div>
           </div>
-          <p style="font-family: Archivo, sans-serif; font-size: 14px; line-height: 1.6; color: #5E2A53; margin: 0 0 18px;">By tonight you will understand why the pull is this strong, and what to do in the exact moment you want to reach out.</p>
+          <p style="font-family: Archivo, sans-serif; font-size: 14px; line-height: 1.6; color: #5E2A53; margin: 0 0 18px;">By tonight you will understand why the pull is this strong, and what to do in the exact moment the pull is strongest.</p>
           <p style="font-family: Archivo, sans-serif; font-size: 14px; line-height: 1.6; color: #5E2A53; margin: 0 0 18px;">Within a week you will know which of six over-giving patterns are actually yours.</p>
           <div style="display: flex; flex-wrap: wrap; gap: 12px;">
-            <a href="https://annalchemy.org/lab/srg" target="_blank" rel="noopener" style="font-family: Archivo, sans-serif; font-size: 13px; font-weight: 600; letter-spacing: 0.09em; text-transform: uppercase; text-decoration: none; background: #5E2A53; color: #FBF7F0; padding: 17px 28px;" class="hv6">Get it in English, $39</a>
-            <a href="https://annalchemy.org/lab/srgtg" target="_blank" rel="noopener" style="font-family: Archivo, sans-serif; font-size: 13px; font-weight: 600; letter-spacing: 0.09em; text-transform: uppercase; text-decoration: none; color: #5E2A53; border: 1px solid #5E2A53; padding: 17px 28px;" class="hv7">Get it in Taglish, $25</a>
+            <a href="https://annalchemy.org/lab/srg" target="_blank" rel="noopener" style="font-family: Archivo, sans-serif; font-size: 13px; font-weight: 600; letter-spacing: 0.09em; text-transform: uppercase; text-decoration: none; background: #5E2A53; color: #FBF7F0; padding: 17px 28px;" class="hv6">Get it in English, ₱2,299</a>
           
           <p style="font-family: Archivo, sans-serif; font-size: 13px; line-height: 1.6; color: #6E5C68; margin: 14px 0 0;">Covered by the refund terms below &middot; free preview before you buy</p>
         </div>
@@ -344,12 +353,12 @@
           <div style="font-size: 20px; line-height: 1.58; color: #3A2A36;">The doing version. Eight weeks of structured practice, about fifteen minutes a day.</div>
           <div style="font-size: 19px; line-height: 1.58; color: #4A3A46; padding-left: 20px; border-left: 2px solid #E4D8E1;">Inside: the 36-item Over-Giving Pattern Assessment™, the Give and Receive Ledger™, and eight weeks of guided practices. Week 8 asks you to retake the assessment and compare it against Week 1, so you can see movement instead of guessing at it.</div>
           <div style="display: flex; flex-direction: column; gap: 9px; font-family: Archivo, sans-serif; font-size: 14px; line-height: 1.5; color: #3A2A36; border-top: 1px solid #E4D8E1; padding-top: 22px;">
-            <div><span style="font-weight: 700;">English only</span>, $49 or ₱2,799</div>
+            <div><span style="font-weight: 700;">English only</span>, ₱2,799</div>
             <div style="color: #6E5C68;">Includes 2 months of the Self-Return Assistant™</div>
             <div style="color: #6E5C68;">Personalized, watermarked PDF</div>
           </div>
           <div><a href="https://annalchemy.org/lab/srw" target="_blank" rel="noopener" style="display: inline-block; font-family: Archivo, sans-serif; font-size: 13px; font-weight: 600; letter-spacing: 0.09em; text-transform: uppercase; text-decoration: none; background: #5E2A53; color: #FBF7F0; padding: 17px 28px;" class="hv8">Get the Self-Return Workbook™</a>
-          <p style="font-family: Archivo, sans-serif; font-size: 13px; line-height: 1.6; color: #6E5C68; margin: 14px 0 0;">Covered by the refund terms below &middot; free preview before you buy</p>
+          <p style="font-family: Archivo, sans-serif; font-size: 13px; line-height: 1.6; color: #6E5C68; margin: 14px 0 0;">Covered by the eight-week promise below</p>
         </div>
         </div>
 
@@ -358,10 +367,10 @@
             <div style="font-family: 'Playfair Display', serif; font-weight: 600; font-size: 32px; line-height: 1.15;">The Self-Return Assistant™</div>
             <div style="font-family: Archivo, sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #5E2A53;">Support alongside any pathway</div>
           </div>
-          <div style="font-size: 20px; line-height: 1.58; color: #3A2A36;">An AI assistant trained only on this material. Ask it about your own situation and get answers grounded in the guides rather than in whatever the internet is saying this week.</div>
+          <div style="font-size: 20px; line-height: 1.58; color: #3A2A36;">An AI assistant that answers only from the guides you own, and shows you which section each answer came from. Ask it about your own situation and get answers grounded in the material, not in whatever the internet is saying this week.</div>
           <div style="font-size: 19px; line-height: 1.58; color: #4A3A46; padding-left: 20px; border-left: 2px solid #E4D8E1;">It does not diagnose, it does not tell you to leave, and it does not replace a therapist.</div>
           <div style="display: flex; flex-direction: column; gap: 9px; font-family: Archivo, sans-serif; font-size: 14px; line-height: 1.5; color: #3A2A36; border-top: 1px solid #E4D8E1; padding-top: 22px;">
-            <div><span style="font-weight: 700;">3-month pass (standalone app)</span>, $17.99 or ₱999</div>
+            <div><span style="font-weight: 700;">3-month pass (standalone app)</span>, ₱999</div>
             <div style="color: #6E5C68;">Comes free with every guide and workbook purchase</div>
             <div style="color: #6E5C68;">Available to buyers only</div>
           </div>
@@ -377,8 +386,9 @@
     <div style="width: 100%; max-width: 720px;">
       <div style="font-family: Archivo, sans-serif; font-size: 11px; letter-spacing: 0.24em; text-transform: uppercase; color: #DEC3D8;">If one guide is not enough</div>
       <h2 style="font-family: 'Newsreader', Georgia, serif; font-weight: 700; font-style: italic; font-size: 46px; line-height: 1.08; margin: 16px 0 22px;">The Self-Loyalty Lab System™</h2>
-      <p style="font-size: 22px; line-height: 1.55; color: #F0E3EC; margin: 0 0 18px;">Everything on this page, together, plus The Self-Loyalty Method™, eight weeks of structured practice and six months of the Assistant. Your first Self-Loyalty Reset™ takes fifteen minutes today. Finish in 8 weeks at a steady pace, or take up to 10. For the woman who already knows that reading is not going to be enough on its own. At the end you retake the same assessment you took in your first week and put the two side by side, in your own handwriting. That comparison is what the promise rests on.</p>
-      <p style="font-family: Archivo, sans-serif; font-size: 15px; line-height: 1.6; color: #DEC3D8; margin: 0 0 30px;">$97 or &#8369;6,099. Buying the pieces separately comes to $196.98. Covered by the 8-week promise.</p>
+      <p style="font-size: 22px; line-height: 1.55; color: #F0E3EC; margin: 0 0 18px;">Everything on this page, together, plus The Self-Loyalty Method™, eight weeks of structured practice, and six months of the Assistant. For the woman who already knows that reading will not be enough on its own.</p>
+      <p style="font-size: 20px; line-height: 1.6; color: #F0E3EC; margin: 0 0 18px;">Your first Self-Loyalty Reset™ takes fifteen minutes today: a plan, written in daylight, for the moment you most want to give in. Then fifteen minutes a day for 8 weeks, or up to 10. At the end you retake the same assessment from your first week and see what moved, in your own handwriting.</p>
+      <p style="font-family: Archivo, sans-serif; font-size: 15px; line-height: 1.6; color: #DEC3D8; margin: 0 0 30px;">&#8369;6,099 once. Buying each guide, the Workbook, and the Assistant on their own would cost &#8369;11,393. Covered by the 8-week promise. No deadline, but the next hard moment is already on its way.</p>
       <a href="https://annalchemy.org/lab/system" style="display: inline-block; font-family: Archivo, sans-serif; font-size: 14px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; background: #FBF7F0; color: #5E2A53; padding: 19px 34px;" class="hv10">See what is in the System</a>
     </div>
   </div>
@@ -387,8 +397,8 @@
   <div class="sllpad" style="background: #F6EFF4; border-top: 1px solid #E4D8E1; border-bottom: 1px solid #E4D8E1; padding: 72px 32px; display: flex; justify-content: center;">
     <div style="width: 100%; max-width: 860px;">
       <div style="font-family: Archivo, sans-serif; font-size: 11px; letter-spacing: 0.24em; text-transform: uppercase; color: #5E2A53;">Free, and it takes fifteen minutes</div>
-      <h2 style="font-family: 'Playfair Display', serif; font-weight: 600; font-size: 40px; line-height: 1.12; margin: 16px 0 18px; color: #171417; text-wrap: pretty;">Write your 2am plan tonight</h2>
-      <p style="font-size: 21px; line-height: 1.62; color: #3A2A36; margin: 0 0 18px; max-width: 640px;">Three if-then lines and the name of one person you reach out to instead of him. You decide it in daylight, while you can think, and keep it where you will find it at 2am. Nothing to buy, no email needed.</p>
+      <h2 style="font-family: 'Playfair Display', serif; font-weight: 600; font-size: 40px; line-height: 1.12; margin: 16px 0 18px; color: #171417; text-wrap: pretty;">Write your plan for the hardest moment, tonight</h2>
+      <p style="font-size: 21px; line-height: 1.62; color: #3A2A36; margin: 0 0 18px; max-width: 640px;">Three if-then lines for the moments you most want to give in: reaching out when you wanted space, saying yes when you mean no, smoothing it over so there is no fight. Plus the name of one person you call instead. You decide it in daylight, while you can think, and keep it where you will see it when that moment comes. Nothing to buy, no email needed.</p>
       <a href="https://annalchemy.org/lab/2am" style="display: inline-block; font-family: Archivo, sans-serif; font-size: 14px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; text-decoration: none; background: #5E2A53; color: #FBF7F0; padding: 18px 30px;">Open the 2AM Card</a>
     </div>
   </div>
@@ -490,7 +500,6 @@
         </div>
       </div>
     </div>
-      </details>
   </div>
 
   <!-- BLOCK 12 PRICING -->
@@ -508,51 +517,33 @@
           <thead>
             <tr>
               <th style="text-align: left; font-size: 11px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #6E5C68; padding: 0 16px 14px 0; border-bottom: 1px solid #5E2A53;">Product</th>
-              <th style="text-align: right; font-size: 11px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #6E5C68; padding: 0 16px 14px; border-bottom: 1px solid #5E2A53;">USD</th>
               <th style="text-align: right; font-size: 11px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #6E5C68; padding: 0 16px 14px; border-bottom: 1px solid #5E2A53;">PHP</th>
               <th style="text-align: right; font-size: 11px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #6E5C68; padding: 0 0 14px 16px; border-bottom: 1px solid #5E2A53;">Assistant</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td style="padding: 16px 16px 16px 0; border-bottom: 1px solid #E4D8E1; color: #2E1A2A;">Boyfriend Boundary Guide™, Taglish</td>
-              <td style="padding: 16px; border-bottom: 1px solid #E4D8E1; text-align: right;">$19</td>
-              <td style="padding: 16px; border-bottom: 1px solid #E4D8E1; text-align: right;">₱1,099</td>
-              <td style="padding: 16px 0 16px 16px; border-bottom: 1px solid #E4D8E1; text-align: right; color: #6E5C68;">1 month</td>
-            </tr>
-            <tr>
               <td style="padding: 16px 16px 16px 0; border-bottom: 1px solid #E4D8E1; color: #2E1A2A;">Boyfriend Boundary Guide™, English</td>
-              <td style="padding: 16px; border-bottom: 1px solid #E4D8E1; text-align: right;">$29</td>
               <td style="padding: 16px; border-bottom: 1px solid #E4D8E1; text-align: right;">₱1,699</td>
               <td style="padding: 16px 0 16px 16px; border-bottom: 1px solid #E4D8E1; text-align: right; color: #6E5C68;">1 month</td>
             </tr>
             <tr>
-              <td style="padding: 16px 16px 16px 0; border-bottom: 1px solid #E4D8E1; color: #2E1A2A;">Self-Return Guide™, Taglish</td>
-              <td style="padding: 16px; border-bottom: 1px solid #E4D8E1; text-align: right;">$25</td>
-              <td style="padding: 16px; border-bottom: 1px solid #E4D8E1; text-align: right;">₱1,499</td>
-              <td style="padding: 16px 0 16px 16px; border-bottom: 1px solid #E4D8E1; text-align: right; color: #6E5C68;">2 months</td>
-            </tr>
-            <tr>
               <td style="padding: 16px 16px 16px 0; border-bottom: 1px solid #E4D8E1; color: #2E1A2A;">Self-Return Guide™, English</td>
-              <td style="padding: 16px; border-bottom: 1px solid #E4D8E1; text-align: right;">$39</td>
               <td style="padding: 16px; border-bottom: 1px solid #E4D8E1; text-align: right;">₱2,299</td>
               <td style="padding: 16px 0 16px 16px; border-bottom: 1px solid #E4D8E1; text-align: right; color: #6E5C68;">2 months</td>
             </tr>
             <tr>
               <td style="padding: 16px 16px 16px 0; border-bottom: 1px solid #E4D8E1; color: #2E1A2A;">Self-Return Workbook™, English</td>
-              <td style="padding: 16px; border-bottom: 1px solid #E4D8E1; text-align: right;">$49</td>
               <td style="padding: 16px; border-bottom: 1px solid #E4D8E1; text-align: right;">₱2,799</td>
               <td style="padding: 16px 0 16px 16px; border-bottom: 1px solid #E4D8E1; text-align: right; color: #6E5C68;">2 months</td>
             </tr>
             <tr>
               <td style="padding: 16px 16px 16px 0; border-bottom: 1px solid #E4D8E1; color: #2E1A2A;">Self-Return Assistant™, 3-month pass (Standalone)</td>
-              <td style="padding: 16px; border-bottom: 1px solid #E4D8E1; text-align: right;">$17.99</td>
               <td style="padding: 16px; border-bottom: 1px solid #E4D8E1; text-align: right;">₱999</td>
               <td style="padding: 16px 0 16px 16px; border-bottom: 1px solid #E4D8E1; text-align: right; color: #6E5C68;">not included</td>
             </tr>
             <tr>
               <td style="padding: 20px 16px 20px 0; border-bottom: 2px solid #5E2A53; font-weight: 700; color: #5E2A53;">The Self-Loyalty Lab System™</td>
-              <td style="padding: 20px 16px; border-bottom: 2px solid #5E2A53; text-align: right; font-weight: 700; color: #5E2A53;">$97</td>
               <td style="padding: 20px 16px; border-bottom: 2px solid #5E2A53; text-align: right; font-weight: 700; color: #5E2A53;">₱6,099</td>
               <td style="padding: 20px 0 20px 16px; border-bottom: 2px solid #5E2A53; text-align: right; font-weight: 700; color: #5E2A53;">6 months</td>
             </tr>
@@ -597,11 +588,8 @@
 
         <div style="font-family: Archivo, sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #5E2A53; margin-bottom: 12px;">For the guides</div>
         <div style="display: flex; flex-direction: column; gap: 14px; font-size: 18px; line-height: 1.58; color: #3A2A36;">
-          <p style="margin: 0;">If you read it properly and it genuinely does not help you, email me at <a href="mailto:hello@annalchemy.org">hello@annalchemy.org</a> or <a href="mailto:SelfLoyaltyLab@gmail.com">SelfLoyaltyLab@gmail.com</a> within 30 days and tell me what did not land. I will refund you, and I will use what you tell me to make the guide better.</p>
-          <p style="margin: 0;">I ask for one thing only: tell me honestly what did not work. Not a form, not proof, not a reason you have to justify. Just the truth, because that is worth more to me than the money.</p>
-          <p style="margin: 0;">One refund per person. If I have refunded you, further purchases are final.</p>
-          <p style="margin: 0;">If I refund you, your access is withdrawn and your copy is no longer licensed to you. Your name is on every page, so a refunded copy in circulation is traceable to the order it came from.</p>
-          <p style="margin: 0;">If something goes wrong on my side, that is separate and always fixable. If your copy did not arrive, will not open, is the wrong guide or edition, or you were charged twice, email me and I will sort it out.</p>
+          <p style="margin: 0;">If you read it and it does not help you, email <a href="mailto:hello@annalchemy.org">hello@annalchemy.org</a> or <a href="mailto:SelfLoyaltyLab@gmail.com">SelfLoyaltyLab@gmail.com</a> within 30 days and tell me what did not land. I will refund you, and use what you tell me to make the guide better. No form, no proof, just the truth.</p>
+          <p style="margin: 0;">The fine print, in plain words: one refund per person, and purchases after a refund are final. A refund ends your access to the guide and its Assistant. A problem on my side, like a missing copy, the wrong edition, or a double charge, is separate and always fixed.</p>
           <p style="margin: 0;">There is also a free preview, so you can see exactly what you are getting before you spend anything.</p>
         </div>
 
@@ -610,9 +598,10 @@
         <div style="font-family: Archivo, sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #5E2A53; margin-bottom: 12px;">For the Workbook and the System</div>
         <div style="font-family: 'Newsreader', Georgia, serif; font-weight: 600; font-style: italic; font-size: 27px; line-height: 1.25; color: #5E2A53; margin-bottom: 16px;">The eight-week promise</div>
         <div style="display: flex; flex-direction: column; gap: 14px; font-size: 18px; line-height: 1.58; color: #3A2A36;">
-          <p style="margin: 0;">The Workbook asks for eight weeks and about fifteen minutes a day. The System runs 8 to 10 weeks, and the promise only asks you for the eight practice weeks inside it. If you actually do that and nothing moves, I do not want your money.</p>
-          <p style="margin: 0;">Week 8 asks you to redo the pattern assessment and compare it with Week 1. If you have done the work and your scores have not shifted, email me at <a href="mailto:hello@annalchemy.org">hello@annalchemy.org</a> or <a href="mailto:SelfLoyaltyLab@gmail.com">SelfLoyaltyLab@gmail.com</a> within 120 days of receiving it, with those two sets of numbers and tell me what did not land. I will refund you in full.</p>
-          <p style="margin: 0;">No forms, no photos, no proof beyond your own two scores. I am not asking you to justify yourself to me. I am asking what did not work, because that is worth more to me than the money.</p>
+          <p style="margin: 0;">Here is how it works:</p>
+          <p style="margin: 0;"><strong>1.</strong> Do the eight practice weeks, about fifteen minutes a day. In the System, that is the eight practice weeks inside its 8 to 10.</p>
+          <p style="margin: 0;"><strong>2.</strong> Retake the pattern assessment in Week 8 and compare it with Week 1.</p>
+          <p style="margin: 0;"><strong>3.</strong> Scores did not move? Email both sets to <a href="mailto:hello@annalchemy.org">hello@annalchemy.org</a> or <a href="mailto:SelfLoyaltyLab@gmail.com">SelfLoyaltyLab@gmail.com</a> within 120 days of receiving it, and tell me what did not land. I refund you in full. No forms, no proof beyond your own two scores.</p>
           <p style="margin: 0;">If you have not started and you have realized it is not for you, email me within 30 days and I will refund you, no questions at all.</p>
           
             <p style="margin: 0;">If a refund is issued, any Self-Return Assistant access included with that purchase ends at the same time.</p>
@@ -652,17 +641,20 @@
   <!-- BLOCK 16 CLOSE -->
   <div class="sllpad" style="padding: 100px 32px; display: flex; justify-content: center;">
     <div style="width: 100%; max-width: 720px;">
-      <div style="font-family: Archivo, sans-serif; font-size: 11px; letter-spacing: 0.24em; text-transform: uppercase; color: #5E2A53;">Final</div>
-      <h2 style="font-family: 'Playfair Display', serif; font-weight: 600; font-size: 42px; line-height: 1.12; margin: 16px 0 34px;">What this is actually for</h2>
+      <div style="font-family: Archivo, sans-serif; font-size: 11px; letter-spacing: 0.24em; text-transform: uppercase; color: #5E2A53;">In the end</div>
+      <h2 style="font-family: 'Playfair Display', serif; font-weight: 600; font-size: 42px; line-height: 1.12; margin: 16px 0 34px;">You do not have to love less</h2>
 
       <div style="display: flex; flex-direction: column; gap: 18px; font-size: 22px; line-height: 1.55; color: #3A2A36;">
-        <p style="margin: 0;">You do not need to stop loving him.</p>
-        <p style="margin: 0;">You do not need to become cold.</p>
-        <p style="margin: 0;">You do not need to suspect everybody.</p>
-        <p style="margin: 0;">You do not need to stop being generous, because your generosity was never the problem.</p>
-        <p style="margin: 0;">And you do not need a stranger on the internet to make the decision for you.</p>
-        <p style="margin: 0; font-weight: 500; color: #171417;">You need to become someone you can trust when love makes you vulnerable.</p>
-        <p style="margin: 0;">That is the whole thing.</p>
+        <p style="margin: 0;">You do not have to stop loving him.</p>
+        <p style="margin: 0;">You do not have to become cold, or suspicious of everyone.</p>
+        <p style="margin: 0;">You do not have to stop being generous. Your generosity was never the problem.</p>
+        <p style="margin: 0;">And you do not need a stranger online to make the decision for you.</p>
+        <p style="margin: 0; font-weight: 500; color: #171417;">What you are building is simpler: being someone you can trust when love makes you vulnerable.</p>
+        <p style="margin: 0;">When it starts to work, it sounds like this in your own head:</p>
+        <p style="margin: 0; font-style: italic; color: #5E2A53;">"I can love him and still hear myself."</p>
+        <p style="margin: 0; font-style: italic; color: #5E2A53;">"I can miss him without going back."</p>
+        <p style="margin: 0; font-style: italic; color: #5E2A53;">"I can say no without two days of guilt."</p>
+        <p style="margin: 0; font-style: italic; color: #5E2A53;">"I can be soft without being easy to run over."</p>
       </div>
 
       <div style="margin: 52px 0; padding: 44px 0; border-top: 1px solid #5E2A53; border-bottom: 1px solid #5E2A53; text-align: center;">
@@ -851,6 +843,18 @@
         });
       });
     });
+  })();
+  </script>
+<script>
+  (function () {
+    var els = document.querySelectorAll(".circ");
+    if (!("IntersectionObserver" in window)) { els.forEach(function (e) { e.classList.add("drawn"); }); return; }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add("drawn"); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.8 });
+    els.forEach(function (e) { io.observe(e); });
   })();
   </script>
 </body>
