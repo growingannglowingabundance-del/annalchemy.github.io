@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Your First Self-Loyalty Reset™ · The 2AM Card™ | Self-Loyalty Lab</title>
-<meta name="description" content="Fifteen minutes, done before bed. Decide now, while you are calm, what you will do in your hardest moment. Free. Nothing you type is saved or sent.">
+<meta name="description" content="Fifteen minutes, done before bed. Decide now, while you are calm, what you will do in your hardest moment. Free to fill in, and nothing you type is stored.">
 <meta property="og:title" content="The 2AM Card™ · Self-Loyalty Lab">
 <meta property="og:description" content="Decide now, while you are calm. A free card for the moment you most want to text him, or give in to keep the peace.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -440,7 +440,7 @@
       </li>
     </ol>
 
-    <p class="quiet">Nothing you type on this page is saved or sent anywhere. Copy it or print it before you close the tab.</p>
+    <p class="quiet">Free to fill in. Nothing you type is stored. If you want it printed or sent to your inbox, I ask for your email at the end, and your card is emailed once, to you, and not kept.</p>
   </header>
 
   <section class="card-title" aria-labelledby="card-heading">
@@ -561,11 +561,25 @@
   </section>
 
   <div class="actions">
-    <button type="button" class="primary" id="copyBtn">Copy my card</button>
+    <button type="button" class="primary" id="emailBtn">Email me my card</button>
     <button type="button" class="secondary" id="printBtn">Print or save as PDF</button>
+    <button type="button" class="secondary" id="copyBtn">Copy my card</button>
     <button type="button" class="secondary" id="shareBtn">Send this to a friend</button>
   </div>
   <p class="status" id="status" role="status" aria-live="polite"></p>
+
+  <section class="checkin no-print hide-gate" id="gate" aria-labelledby="gate-heading" hidden>
+    <h2 id="gate-heading">Where should I send your card?</h2>
+    <p>Your card is emailed to you once, so it is in your inbox when you need it. I do not keep a copy. In a few days I send one short note to see how you are holding up.</p>
+    <div class="field">
+      <input type="email" id="gEmail" placeholder="your email" autocomplete="email" inputmode="email">
+    </div>
+    <label class="ci-check"><input type="checkbox" id="gAge"> I am 18 or older.</label>
+    <label class="ci-check"><input type="checkbox" id="gConsent"> I agree to get my card and short emails from Self-Loyalty Lab. Unsubscribe any time.</label>
+    <input type="text" id="gHp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+    <button type="button" class="primary" id="gBtn">Send my card</button>
+    <p class="status" id="gMsg" role="status" aria-live="polite"></p>
+  </section>
 
   <aside class="safety" aria-labelledby="safety-heading">
     <h2 id="safety-heading">If this has stopped being about heartbreak</h2>
@@ -581,18 +595,7 @@
     <p style="margin:0">You are not overreacting by calling. You do not have to be sure first.</p>
   </aside>
 
-  <section class="checkin no-print" aria-labelledby="checkin-heading">
-    <h2 id="checkin-heading">Want me to check in on you this week?</h2>
-    <p>Leave your email and I will send one short note in a few days, to see how you are holding up. Nothing else, and you can unsubscribe any time.</p>
-    <div class="field">
-      <input type="email" id="ciEmail" placeholder="your email" autocomplete="email" inputmode="email">
-    </div>
-    <label class="ci-check"><input type="checkbox" id="ciAge" checked> I am 18 or older, and it is alright to email me.</label>
-    <input type="text" id="ciHp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
-    <button type="button" class="primary" id="ciBtn">Send it</button>
-    <p class="status" id="ciMsg" role="status" aria-live="polite"></p>
-    <p class="quiet">Only your email is sent, so I can reach you. Your card stays on your device.</p>
-  </section>
+
 
   <footer>
     <p><strong>Self-Loyalty Lab™</strong> · annalchemy.org/lab/2am</p>
@@ -650,7 +653,7 @@
         "",
         "Tonight: slept " + val("sleep") + " hrs · mood " + val("mood") + "/10 · contacted him or gave in: " + contact(),
         "",
-        "If this stops being about heartbreak: 911 \u00b7 1553 or 0919 057 1553 (NCMH) \u00b7 0920-907-1717 (PNP WCPC) \u00b7 your barangay VAW Desk",
+        "If this stops being about heartbreak: 911 \u00b7 1553 or 0919 057 1553 (NCMH) \u00b7 0920 907 1717 (Smart) or 0966 725 5961 (Globe) (PNP WCPC) \u00b7 your barangay VAW Desk",
         "annalchemy.org/lab/2am"
       ].join("\n");
     }
@@ -682,8 +685,67 @@
       }
     });
 
+    // Print and email both need her email first. Once she has given it in
+    // this visit, print opens straight away. The safety box is never gated.
+    var unlocked = false, pending = null;
+    var gate = document.getElementById("gate");
+    function openGate(next) {
+      pending = next;
+      gate.hidden = false;
+      gate.scrollIntoView({behavior: "smooth", block: "center"});
+      document.getElementById("gEmail").focus();
+    }
     document.getElementById("printBtn").addEventListener("click", function () {
-      window.print();
+      if (unlocked) { window.print(); } else { openGate("print"); }
+    });
+    document.getElementById("emailBtn").addEventListener("click", function () {
+      openGate("email");
+    });
+    var CARD_URL = "https://fulfil.annalchemy.org/hooks/card";
+    document.getElementById("gBtn").addEventListener("click", function () {
+      var msg = document.getElementById("gMsg");
+      var btn = this;
+      if (document.getElementById("gHp").value.trim()) { return; }
+      var email = document.getElementById("gEmail").value.trim();
+      if (email.indexOf("@") < 1 || email.indexOf(".", email.indexOf("@")) < 0) {
+        msg.textContent = "That address does not look right. Have another look.";
+        return;
+      }
+      if (!document.getElementById("gAge").checked) {
+        msg.textContent = "Please confirm you are 18 or older.";
+        return;
+      }
+      if (!document.getElementById("gConsent").checked) {
+        msg.textContent = "Please tick the box so I am allowed to email you.";
+        return;
+      }
+      btn.disabled = true;
+      msg.textContent = "One moment...";
+      var body = new URLSearchParams();
+      body.set("email", email);
+      body.set("card", cardText());
+      body.set("consent", "1");
+      body.set("adult", "1");
+      body.set("hp", "");
+      fetch(CARD_URL, {
+        method: "POST",
+        headers: {"Content-Type": "application/x-www-form-urlencoded"},
+        body: body.toString()
+      }).then(function (r) {
+        return r.json().catch(function () { return {ok: false}; });
+      }).then(function (d) {
+        btn.disabled = false;
+        if (d && d.ok) {
+          unlocked = true;
+          msg.textContent = "Sent. Check your inbox, and Promotions or spam if it is not there in a few minutes.";
+          if (pending === "print") { window.print(); }
+        } else {
+          msg.textContent = "That did not go through. Copy your card instead, so nothing is lost, and try again later.";
+        }
+      }).catch(function () {
+        btn.disabled = false;
+        msg.textContent = "That did not go through. Copy your card instead, so nothing is lost, and try again later.";
+      });
     });
 
     document.getElementById("shareBtn").addEventListener("click", function () {
@@ -706,55 +768,6 @@
       }
     });
 
-    // Optional check-in. The card works fully without this; it only ever runs
-    // if she chooses to leave an address after being helped. Posts to the same
-    // /hooks/start endpoint with a CARD source tag, so these land in their own
-    // MailerLite group, apart from quiz and challenge.
-    var CI_URL = "https://fulfil.annalchemy.org/hooks/start";
-    var ciBtn = document.getElementById("ciBtn");
-    if (ciBtn) {
-      ciBtn.addEventListener("click", function () {
-        var msg = document.getElementById("ciMsg");
-        if (document.getElementById("ciHp").value.trim()) { return; }
-        var email = document.getElementById("ciEmail").value.trim();
-        if (!document.getElementById("ciAge").checked) {
-          msg.textContent = "Please confirm you are 18 or older.";
-          return;
-        }
-        if (email.indexOf("@") < 1 || email.indexOf(".", email.indexOf("@")) < 0) {
-          msg.textContent = "That address does not look right. Have another look.";
-          return;
-        }
-        ciBtn.disabled = true;
-        msg.textContent = "One moment...";
-
-        var body = new URLSearchParams();
-        body.set("email", email);
-        body.set("result", "CARD");
-        body.set("checkins", "1");
-        body.set("hp", "");
-
-        function done(ok) {
-          var sec = document.querySelector(".checkin");
-          if (ok) {
-            sec.innerHTML = '<h2>Thank you.</h2><p style="margin:0">' +
-              'I will send a short note in a few days. Look after yourself tonight.</p>';
-          } else {
-            ciBtn.disabled = false;
-            msg.textContent = "That did not go through. Try again, or email hello@annalchemy.org.";
-          }
-        }
-
-        fetch(CI_URL, {
-          method: "POST",
-          headers: { "Content-Type": "application/x-www-form-urlencoded" },
-          body: body.toString()
-        }).then(function (r) {
-          return r.json().catch(function () { return { ok: false }; });
-        }).then(function (d) { done(d && d.ok); })
-          .catch(function () { done(false); });
-      });
-    }
   })();
 </script>
 </body>
