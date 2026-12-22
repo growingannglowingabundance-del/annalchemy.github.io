@@ -32,7 +32,7 @@ var SLL_COHORT = {
 
   /* Cohort page: put the right links on the buttons. */
   if (where === "page") ready(function () {
-    ["", "gcash"].forEach(function (k) {
+    ["card", "gcash"].forEach(function (k) {
       document.querySelectorAll("[data-join=" + k + "]").forEach(function (a) {
         if (c[k]) a.href = c[k];
         else if (q === "open") a.addEventListener("click", function (e) { e.preventDefault(); });
