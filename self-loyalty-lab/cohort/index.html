@@ -49,6 +49,10 @@ thead th{font:600 14px/1.4 Archivo,sans-serif;color:#5E2A53;border-bottom:1px so
 details{border-top:1px solid #E2D6DF;padding:20px 0}details:last-of-type{border-bottom:1px solid #E2D6DF}summary{cursor:pointer;font-weight:600;font-size:21px;color:#171417}details p{margin:12px 0 0}
 @media(max-width:760px){.hero{padding:54px 0}.hero .g,.steps,.two,.inside{grid-template-columns:1fr;gap:36px}.btn{width:100%}.price{font-size:52px}
  thead{display:none}tbody tr{display:block;padding:18px 0;border-bottom:1px solid #E2D6DF}tbody th,tbody td{display:block;width:auto;border:0;padding:0 0 6px}td[data-l]:before{content:attr(data-l);display:block;font:600 13px/1.6 Archivo,sans-serif;color:#5E2A53}}
+/* Slow reveal while scrolling. The script adds .rv, so without it nothing is hidden. */
+.rv{opacity:0;transform:translateY(26px);filter:blur(4px);transition:opacity .95s cubic-bezier(.22,.7,.3,1) var(--d,0ms),transform .95s cubic-bezier(.22,.7,.3,1) var(--d,0ms),filter .8s ease-out var(--d,0ms)}
+.rv.in{opacity:1;transform:none;filter:none}
+@media print{.rv{opacity:1;transform:none;filter:none}}
 </style>
 </head>
 <body>
@@ -153,10 +157,46 @@ details{border-top:1px solid #E2D6DF;padding:20px 0}details:last-of-type{border-
   <p class="soon"><strong>Enrollment opens soon.</strong> Once it opens, you can join until December 31, 2026, 11:59 PM Manila time. <a href="https://m.me/SelfLoyaltyLab">Message me</a> and I'll tell you when it opens.</p>
   <p class="closed">Enrollment closed on December 31, 2026. <a href="/self-loyalty-lab/system/">See the full System</a>.</p>
 </div><p class="small" style="margin-top:20px">₱999 once. No subscription. Card and PayPal access arrives by email. GCash payments are reviewed twice a day, Manila time, and your access arrives within 24 hours of the next review.</p></div>
-  <div><h3>If you're not safe</h3><p><strong>911</strong> for emergencies.<br>PNP Women and Children Protection Center: <a href="tel:+639209071717">0920 907 1717</a> (Smart) or <a href="tel:+639667255961">0966 725 5961</a> (Globe).<br>NCMH Crisis Hotline: <a href="tel:1553">1553</a> from a landline or <a href="tel:+639190571553">0919 057 1553</a>.<br>Or go to your barangay VAW Desk. Outside the Philippines, contact your local emergency number.</p></div>
+  <div data-now><h3>If you're not safe</h3><p><strong>911</strong> for emergencies.<br>PNP Women and Children Protection Center: <a href="tel:+639209071717">0920 907 1717</a> (Smart) or <a href="tel:+639667255961">0966 725 5961</a> (Globe).<br>NCMH Crisis Hotline: <a href="tel:1553">1553</a> from a landline or <a href="tel:+639190571553">0919 057 1553</a>.<br>Or go to your barangay VAW Desk. Outside the Philippines, contact your local emergency number.</p></div>
 </div></section>
 
 </main>
 <footer><div class="w">Self-Loyalty Lab™ · AnnAlchemy™ · Anna Cadano, RN since 2008<br>Educational only. Not therapy, not a diagnosis, and not a safety plan for an abusive relationship. You must be 18 or older.<br><a href="mailto:SelfLoyaltyLab@gmail.com">SelfLoyaltyLab@gmail.com</a> · <a href="https://m.me/SelfLoyaltyLab">Messenger</a> · <a href="/self-loyalty-lab/refunds/">Refund policy</a></div></footer>
+<script>
+(function () {
+  if (!("IntersectionObserver" in window) || !window.matchMedia ||
+      matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  function show(el) {
+    el.classList.add("in");
+    setTimeout(function () { el.classList.remove("rv", "in"); el.style.removeProperty("--d"); }, 1700);
+  }
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { io.unobserve(e.target); show(e.target); } });
+  }, { rootMargin: "0px 0px -9% 0px", threshold: 0.01 });
+  /* One block at a time, never a block inside a block. Safety numbers (data-now)
+     and answers inside the questions always show at once. */
+  var pick = "h1,h2,h3,p,li,tr,summary,.was,.price,.days,.join";
+  document.querySelectorAll("section").forEach(function (sec) {
+    var last = null, n = 0;
+    sec.querySelectorAll(pick).forEach(function (el) {
+      if (el.closest("[data-now]") || (el.closest("details") && el.tagName !== "SUMMARY") ||
+          (el.parentElement && el.parentElement.closest(".join,li"))) return;
+      n = el.parentElement === last ? Math.min(n + 1, 4) : 0; last = el.parentElement;
+      var b = el.getBoundingClientRect();
+      if (b.bottom < 0) return;                       /* already scrolled past */
+      el.style.setProperty("--d", n * 90 + "ms");
+      el.classList.add("rv");
+      if (b.top < innerHeight) requestAnimationFrame(function () { requestAnimationFrame(function () { show(el); }); });
+      else io.observe(el);
+    });
+  });
+  function all() { document.querySelectorAll(".rv").forEach(show); }
+  addEventListener("beforeprint", all);
+  addEventListener("hashchange", all);
+  if (location.hash) setTimeout(all, 150);
+  /* Keyboard: never let focus land on something still hidden. */
+  document.addEventListener("focusin", function (e) { var r = e.target.closest(".rv"); if (r) show(r); });
+})();
+</script>
 </body>
 </html>
