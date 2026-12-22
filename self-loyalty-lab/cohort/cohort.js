@@ -10,8 +10,8 @@
    ------------------------------------------------------------------ */
 var SLL_COHORT = {
   open: false,
-  card: "",
-  gcash: "",
+  card: "https://payhip.com/b/Z0uaC",
+  gcash: "https://tally.so/r/jexDo6",
   closes: "2026-12-31T23:59:59+08:00"
 };
 /* ------------------- nothing to edit below here ------------------- */
@@ -32,7 +32,7 @@ var SLL_COHORT = {
 
   /* Cohort page: put the right links on the buttons. */
   if (where === "page") ready(function () {
-    ["card", "gcash"].forEach(function (k) {
+    ["", "gcash"].forEach(function (k) {
       document.querySelectorAll("[data-join=" + k + "]").forEach(function (a) {
         if (c[k]) a.href = c[k];
         else if (q === "open") a.addEventListener("click", function (e) { e.preventDefault(); });
