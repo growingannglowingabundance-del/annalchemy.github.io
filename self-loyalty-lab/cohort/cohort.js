@@ -9,7 +9,7 @@
    closes: enrollment shuts by itself at this Manila time.
    ------------------------------------------------------------------ */
 var SLL_COHORT = {
-  open: false,
+  open: true,
   card: "https://payhip.com/b/Z0uaC",
   gcash: "https://tally.so/r/jexDo6",
   closes: "2027-01-02T23:59:59+08:00"
