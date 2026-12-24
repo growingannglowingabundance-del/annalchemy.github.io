@@ -12,7 +12,7 @@ var SLL_COHORT = {
   open: false,
   card: "https://payhip.com/b/Z0uaC",
   gcash: "https://tally.so/r/jexDo6",
-  closes: "2026-12-31T23:59:59+08:00"
+  closes: "2027-01-02T23:59:59+08:00"
 };
 /* ------------------- nothing to edit below here ------------------- */
 (function () {
@@ -48,7 +48,7 @@ var SLL_COHORT = {
     var b = document.createElement("div");
     b.setAttribute("data-rv-skip", "");
     b.setAttribute("style", "background:#E3C4DC;color:#2E1A2A;font:500 14px/1.5 Archivo,sans-serif;text-align:center;padding:11px 20px");
-    b.innerHTML = 'Founding Cohort: a strict, view-only 10-week version for \u20B1999. Enrollment closes December 31. <a href="' + PAGE + '" style="color:#5E2A53;font-weight:700;white-space:nowrap">Read the rules</a>';
+    b.innerHTML = 'Founding Cohort: a strict, view-only 10-week version for \u20B1999. Enrollment closes January 2. <a href="' + PAGE + '" style="color:#5E2A53;font-weight:700;white-space:nowrap">Read the rules</a>';
     document.body.insertBefore(b, document.body.firstChild);
   });
 
@@ -77,7 +77,7 @@ var SLL_COHORT = {
       '#sllc a:focus-visible,#sllc button:focus-visible{outline:2px solid #5E2A53;outline-offset:2px}</style>' +
       '<div class="b" role="dialog" aria-modal="true" aria-labelledby="sllct">' +
       '<button class="x" type="button" aria-label="Close">\u00D7</button>' +
-      '<div class="in"><div class="k">Founding Cohort \u00B7 Enrollment closes December 31</div>' +
+      '<div class="in"><div class="k">Founding Cohort \u00B7 Enrollment closes January 2</div>' +
       '<div class="t" id="sllct">Ten weeks inside The Self-Loyalty Lab System\u2122</div>' +
       '<div class="pr"><em>Full System <s>\u20B16,099</s></em><b>\u20B1999</b><span>You save \u20B15,100</span></div>' +
       '<p>The price is low because you practice, follow strict rules, and tell me honestly how it went.</p>' +
