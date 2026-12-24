@@ -57,6 +57,18 @@
   .circ.drawn path { stroke-dashoffset: 0; }
   @media (prefers-reduced-motion: reduce) { .circ path { transition: none; stroke-dashoffset: 0; } }
 </style>
+<style>
+/* Two ways to pay, one price */
+.pay2{display:flex;flex-wrap:wrap;gap:12px}
+.pay2 a{flex:1 1 230px;text-align:center;font:600 15px/1.3 Archivo,sans-serif;text-decoration:none;padding:17px 20px;border:1px solid #5E2A53;background:#5E2A53;color:#FBF7F0}
+.pay2 a+a{background:transparent;color:#5E2A53}
+.pay2 a:hover{background:#171417;border-color:#171417;color:#FBF7F0}
+.pay2 a:focus-visible{outline:2px solid #5E2A53;outline-offset:3px}
+.pay2.dk a{background:#FBF7F0;border-color:#FBF7F0;color:#171417}
+.pay2.dk a+a{background:transparent;border-color:#C7A5BF;color:#FBF7F0}
+.pay2.dk a:hover{background:#C7A5BF;border-color:#C7A5BF;color:#171417}
+.pay2.dk a:focus-visible{outline-color:#E3C4DC}
+</style>
 </head>
 <body>
 <div style="font-family: Newsreader, Georgia, serif; color: #2E1A2A; background: #FBF7F0; -webkit-font-smoothing: antialiased; overflow-x: hidden;">
@@ -70,7 +82,7 @@
         <a href="#roadmap" class="navlink" style="font-family: Archivo, sans-serif; font-size: 13px; text-decoration: none; color: #4A3A46;" style-hover="color: #5E2A53;">The roadmap</a>
         <a href="#stack" class="navlink" style="font-family: Archivo, sans-serif; font-size: 13px; text-decoration: none; color: #4A3A46;" style-hover="color: #5E2A53;">What you get</a>
         <a href="#promise" class="navlink" style="font-family: Archivo, sans-serif; font-size: 13px; text-decoration: none; color: #4A3A46;" style-hover="color: #5E2A53;">The promise</a>
-        <a href="https://annalchemy.org/lab/sys" style="font-family: Archivo, sans-serif; font-size: 11.5px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; text-decoration: none; background: #5E2A53; color: #FBF7F0; padding: 12px 18px; white-space: nowrap;" style-hover="background: #171417;">Start my Reset</a>
+        <a href="#price" style="font-family: Archivo, sans-serif; font-size: 11.5px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; text-decoration: none; background: #5E2A53; color: #FBF7F0; padding: 12px 18px; white-space: nowrap;" style-hover="background: #171417;">Start my Reset</a>
       </div>
     </div>
   </div>
@@ -83,7 +95,7 @@
         <h1 style="font-family: 'Playfair Display', serif; font-weight: 600; font-size: 56px; line-height: 1.04; letter-spacing: -0.01em; margin: 0; text-wrap: pretty;">You know the red flags. So why is choosing yourself so hard once you love him?</h1>
         <div style="font-size: 21px; line-height: 1.55; color: #DCCBD7; max-width: 520px;">Not because you lack information. Because the old move makes the bad feeling stop, fast. The Self-Loyalty Lab System™ builds the one thing advice can't give you: a pause between what you feel and what you do next. A few minutes a day, for 8 weeks at your pace. Your first Reset starts today.</div>
         <div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: center; margin-top: 10px;">
-          <a href="https://annalchemy.org/lab/sys" style="font-family: Archivo, sans-serif; font-size: 14px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; background: #FBF7F0; color: #171417; padding: 20px 30px;" style-hover="background: #C7A5BF;">Start My Self-Loyalty Reset™</a>
+          <a href="#price" style="font-family: Archivo, sans-serif; font-size: 14px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; background: #FBF7F0; color: #171417; padding: 20px 30px;" style-hover="background: #C7A5BF;">Start My Self-Loyalty Reset™</a>
         </div>
         <div style="font-family: Archivo, sans-serif; font-size: 13px; line-height: 1.7; color: #A08FA0; max-width: 460px;">Covered by the 8-week promise · Card, PayPal, or GCash · Plus 6 months of Self-Return Assistant™ support</div>
         <div style="height: 1px; background: #3B303A; max-width: 460px;"></div>
@@ -381,7 +393,7 @@
         <div style="font-size: 19px; line-height: 1.8; color: #A895A4;">The goal is not to become a woman who needs nobody. The goal is not to become cold. The goal is not to stop loving. The goal is:</div>
         <div class="big" style="font-family: 'Playfair Display', serif; font-weight: 600; font-size: 44px; line-height: 1.1; color: #FBF7F0; max-width: 900px; text-wrap: pretty;">Become someone you can trust when love makes you vulnerable.</div>
         <div>
-          <a href="https://annalchemy.org/lab/sys" style="display: inline-block; font-family: Archivo, sans-serif; font-size: 14px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; background: #FBF7F0; color: #171417; padding: 20px 30px; margin-top: 8px;" style-hover="background: #C7A5BF;">Start My Self-Loyalty Reset™</a>
+          <a href="#price" style="display: inline-block; font-family: Archivo, sans-serif; font-size: 14px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; background: #FBF7F0; color: #171417; padding: 20px 30px; margin-top: 8px;" style-hover="background: #C7A5BF;">Start My Self-Loyalty Reset™</a>
         </div>
       </div>
     </div>
@@ -694,20 +706,23 @@
         </div>
       </div>
 
-      <div style="border: 1px solid #C7A5BF; padding: 40px 34px; display: flex; flex-direction: column; gap: 20px;">
+      <div id="price" style="border: 1px solid #C7A5BF; padding: 40px 34px; display: flex; flex-direction: column; gap: 20px; scroll-margin-top: 74px;">
         <div style="font-family: Archivo, sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: #E3C4DC;">Your investment today</div>
         <div style="font-family: 'Playfair Display', serif; font-weight: 700; font-size: 76px; line-height: 0.94; color: #FBF7F0;">₱6,099</div>
         <div style="font-size: 20px; line-height: 1.5; color: #E3C4DC;">You save ₱5,294. But the biggest value is no longer spending months collecting advice while repeating the same pattern.</div>
+        <div style="font-family: 'Playfair Display', serif; font-weight: 600; font-size: 24px; line-height: 1.2; color: #FBF7F0;">Start My Self-Loyalty Reset™</div>
+        <div class="pay2 dk" data-pay><a href="https://annalchemy.org/lab/sys" target="_blank" rel="noopener" aria-label="The Self-Loyalty Lab System™: pay with card or PayPal">Pay with card or PayPal</a><a href="https://tally.so/r/jexDo6" target="_blank" rel="noopener" aria-label="The Self-Loyalty Lab System™: pay with GCash">Pay with GCash</a></div>
+        <div style="font-family: Archivo, sans-serif; font-size: 14px; line-height: 1.6; color: #C7A5BF;">Same price either way. For GCash, choose The Self-Loyalty Lab System™ in the form.</div>
         <div style="font-size: 17px; line-height: 1.6; color: #DCCBD7;">Over eight weeks, that is about ₱109 a day. About one milk tea, for the habit that keeps costing you the most.</div>
         <div style="height: 1px; background: #3B303A;"></div>
         <div style="font-size: 17px; line-height: 1.65; color: #A895A4;"><strong style="font-weight: 500; color: #FBF7F0;">Why today, and not "when I'm ready."</strong> There is no deadline here. But the next hard night is already on its way: the late reply, the sudden urge to message him, the moment you start explaining yourself again. You can meet it with the old move, or with a plan you wrote in daylight. Your first Reset takes 15 minutes and does not need the files.</div>
-        <div style="font-size: 17px; line-height: 1.65; color: #A895A4;"><strong style="font-weight: 500; color: #FBF7F0;">What happens when you click.</strong> Choose card, PayPal, or GCash. Your first Reset starts the moment you pay. It does not need the files. Your personalized files follow by email.</div>
+        <div style="font-size: 17px; line-height: 1.65; color: #A895A4;"><strong style="font-weight: 500; color: #FBF7F0;">What happens when you click.</strong> Card or PayPal takes you to checkout, and your files arrive by email within minutes. GCash opens a short form with a QR code. I check payments twice a day, Manila time, and your files arrive within 24 hours of the next check. Your first Reset does not need the files, so you can start right away.</div>
         <div style="font-size: 17px; line-height: 1.65; color: #A895A4;"><strong style="font-weight: 500; color: #FBF7F0;">One payment. No subscription.</strong> The guides, the Method, and the Workbook are yours to keep, with every future update included. Only the Assistant has a 6-month window, and nothing renews unless you choose it.</div>
         <div style="height: 1px; background: #3B303A;"></div>
         <div style="font-size: 17px; line-height: 1.65; color: #A895A4;"><strong style="font-weight: 500; color: #FBF7F0;">How you pay.</strong> Card, PayPal, and GCash are all charged in pesos: ₱6,099. If your card is from outside the Philippines, your bank converts it, and some banks add a small fee.</div>
         <div style="font-size: 17px; line-height: 1.65; color: #A895A4;"><strong style="font-weight: 500; color: #FBF7F0;">Already own a guide?</strong> You only pay the difference. Message the <a href="https://m.me/SelfLoyaltyLab" target="_blank" rel="noopener" style="color: #E3C4DC;">Self-Loyalty Lab page on Messenger</a>, or email <a href="mailto:SelfLoyaltyLab@gmail.com" style="color: #E3C4DC;">SelfLoyaltyLab@gmail.com</a>, before you buy, and I will send you a code.</div>
-        <a href="https://annalchemy.org/lab/sys" style="text-align: center; font-family: Archivo, sans-serif; font-size: 14px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; background: #FBF7F0; color: #171417; padding: 20px 26px;" style-hover="background: #C7A5BF;">Start My Self-Loyalty Reset™</a>
         <div style="font-family: Archivo, sans-serif; font-size: 13px; color: #A08FA0; text-align: center;">Do the eight practice weeks. If your scores do not move, you can have your money back. <a href="/self-loyalty-lab/refunds/" style="color: #E3C4DC;">Read the refund policy</a>.<br>No countdown. No fake deadline.</div>
+        <div data-cohort-note></div>
       </div>
     </div>
   </section>
@@ -978,7 +993,7 @@
             <div>· ₱6,099 once. No subscription. Covered by the 8-week promise.</div>
           </div>
           <div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: center; margin-top: 6px;">
-            <a href="https://annalchemy.org/lab/sys" style="font-family: Archivo, sans-serif; font-size: 14px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; background: #FBF7F0; color: #171417; padding: 20px 30px;" style-hover="background: #C7A5BF;">Start My Self-Loyalty Reset™</a>
+            <div class="pay2 dk" style="width:100%;max-width:560px" data-pay><a href="https://annalchemy.org/lab/sys" target="_blank" rel="noopener" aria-label="The Self-Loyalty Lab System™: pay with card or PayPal">Pay with card or PayPal</a><a href="https://tally.so/r/jexDo6" target="_blank" rel="noopener" aria-label="The Self-Loyalty Lab System™: pay with GCash">Pay with GCash</a></div>
           </div>
           <div style="font-family: Archivo, sans-serif; font-size: 13px; line-height: 1.7; color: #A08FA0; max-width: 460px;">Covered by the 8-week promise · Card, PayPal, or GCash · Plus 6 months of Self-Return Assistant™ support</div>
         </div>
@@ -1014,7 +1029,7 @@
   <div data-rv-skip style="position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; background: #5E2A53; color: #FBF7F0; border-top: 1px solid #171417;">
     <div class="pad" style="max-width: 1120px; margin: 0 auto; padding: 14px 32px; display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between;">
       <div style="font-size: 17px; line-height: 1.4; color: #F2E4EE;">Your first Reset today · 8 to 10 weeks</div>
-      <a href="https://annalchemy.org/lab/sys" style="font-family: Archivo, sans-serif; font-size: 12.5px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; text-decoration: none; background: #FBF7F0; color: #171417; padding: 14px 22px; white-space: nowrap;" style-hover="background: #C7A5BF;">Start My Reset</a>
+      <a href="#price" style="font-family: Archivo, sans-serif; font-size: 12.5px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; text-decoration: none; background: #FBF7F0; color: #171417; padding: 14px 22px; white-space: nowrap;" style-hover="background: #C7A5BF;">Start My Reset</a>
     </div>
   </div>
 
@@ -1158,6 +1173,6 @@
   els.forEach(function (e) { io.observe(e); });
 })();
 </script>
-<script src="/self-loyalty-lab/cohort/cohort.js" data-show="bar"></script>
+<script src="/self-loyalty-lab/cohort/cohort.js?v=2" data-show="system"></script>
 </body>
 </html>

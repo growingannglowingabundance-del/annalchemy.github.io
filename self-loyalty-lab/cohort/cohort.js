@@ -1,7 +1,7 @@
 /* SELF-LOYALTY LAB · FOUNDING COHORT
    ------------------------------------------------------------------
    THE ONLY PART YOU EDIT. It controls the cohort page, the homepage
-   pop-up and the System page bar, all at once.
+   bar and pop-up, and the note under the System price, all at once.
 
    open:   false = nothing shows and nobody can join.  true = live.
    card:   your Payhip cohort link, between the quotes.
@@ -43,23 +43,54 @@ var SLL_COHORT = {
 
   if (state !== "open") return;
 
-  /* System page: one slim bar at the very top. */
-  if (where === "bar") ready(function () {
-    var b = document.createElement("div");
-    b.setAttribute("data-rv-skip", "");
-    b.setAttribute("style", "background:#E3C4DC;color:#2E1A2A;font:500 14px/1.5 Archivo,sans-serif;text-align:center;padding:11px 20px");
-    b.innerHTML = 'Founding Cohort: a strict, view-only 10-week version for \u20B1999. Enrollment closes January 2. <a href="' + PAGE + '" style="color:#5E2A53;font-weight:700;white-space:nowrap">Read the rules</a>';
-    document.body.insertBefore(b, document.body.firstChild);
+  /* System page: a quiet note under the price, so she sees the full offer first. */
+  if (where === "system") ready(function () {
+    var n = document.querySelector("[data-cohort-note]");
+    if (!n) return;
+    n.setAttribute("style", "border-top:1px solid #3B303A;padding-top:20px;font-size:17px;line-height:1.6;color:#DCCBD7");
+    n.innerHTML = '<strong style="font-weight:500;color:#FBF7F0">Not ready for \u20B16,099?</strong> The Founding Cohort is \u20B1999. It is view-only, lasts 10 weeks and has strict rules. Enrollment closes January 2, 11:59 PM Manila time. <a href="' + PAGE + '" style="color:#E3C4DC">Read the rules</a>';
   });
 
-  /* Homepage: a pop-up, shown once every 3 days per visitor. */
-  if (where === "popup") {
-    var KEY = "sll_cohort_seen";
-    try { if (!q && Date.now() - Number(localStorage.getItem(KEY) || 0) < 2592e5) return; } catch (e) {}
-    ready(function () { setTimeout(show, q ? 400 : 2500); });
+  /* Homepage: one slim bar at the top, plus one pop-up later on. */
+  if (where === "home") ready(function () {
+    var b = document.createElement("div");
+    b.setAttribute("data-rv-skip", "");
+    b.setAttribute("style", "background:#E3C4DC;color:#2E1A2A;font:500 15px/1.5 Archivo,sans-serif;text-align:center;padding:11px 20px");
+    b.innerHTML = 'Founding Cohort: 10 strict weeks, view-only, \u20B1999. Closes January 2. <a href="' + PAGE + '" style="color:#5E2A53;font-weight:700;white-space:nowrap">Read the rules</a>';
+    document.body.insertBefore(b, document.body.firstChild);
+    popup();
+  });
+
+  /* The pop-up waits until she has scrolled past every product, has been here
+     20 seconds, and has stopped scrolling. It never opens over a pay button,
+     and never after she taps a pay button, the free assessment or the 2AM Card.
+     Shown once per visitor. */
+  function popup() {
+    var KEY = "sll_cohort_seen", mark = document.querySelector("[data-cohort-trigger]");
+    var began = Date.now(), wait = q ? 0 : 20000, done = false, t;
+    if (!mark) return;
+    try { if (!q && Date.now() - Number(localStorage.getItem(KEY) || 0) < 2592e6) return; } catch (e) {}
+    function stop() { done = true; clearTimeout(t); removeEventListener("scroll", later); }
+    function later() { clearTimeout(t); t = setTimeout(check, 900); }
+    function check() {
+      if (done || mark.getBoundingClientRect().top > 0) return;
+      var left = wait - (Date.now() - began);
+      if (left > 0) { t = setTimeout(check, left); return; }
+      var busy = [].some.call(document.querySelectorAll("[data-pay]"), function (p) {
+        var r = p.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight;
+      });
+      if (busy || document.hidden) return;
+      stop(); show();
+    }
+    document.addEventListener("click", function (e) {
+      var a = e.target.closest && e.target.closest("a");
+      if (a && (a.closest("[data-pay]") || /self-loyalty-lab\/start|lab\/2am|\/cohort\//.test(a.href))) stop();
+    });
+    addEventListener("scroll", later, { passive: true });
   }
 
   function show() {
+    var KEY = "sll_cohort_seen";
     var last = document.activeElement, d = document.createElement("div");
     d.id = "sllc";
     d.innerHTML =
