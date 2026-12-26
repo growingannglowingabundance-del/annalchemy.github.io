@@ -138,7 +138,11 @@
         filter:blur(0);
       }
     }
-  #gateEmail{display:block;width:100%;box-sizing:border-box;font:400 17px/1.4 Archivo,Arial,sans-serif;color:#171417;background:#fff;border:1px solid #6E5C68;border-radius:0;padding:14px 16px;margin:0 0 16px}
+  #codeBox{letter-spacing:.3em;font-size:24px !important}
+  .codelab{display:block;font:600 15px/1.4 Archivo,Arial,sans-serif;margin:18px 0 8px}
+  #codeMsg{margin:14px 0 0}
+  .plain{display:block;background:none;border:0;padding:12px 0;font:600 15px/1.4 Archivo,Arial,sans-serif;color:#5E2A53;text-decoration:underline;cursor:pointer}
+  #gateEmail,#codeBox{display:block;width:100%;box-sizing:border-box;font:400 17px/1.4 Archivo,Arial,sans-serif;color:#171417;background:#fff;border:1px solid #6E5C68;border-radius:0;padding:14px 16px;margin:0 0 16px}
   /* The spam trap. Women must never see it. */
   #gateHp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
   #gate .check{display:block;margin:0 0 18px;line-height:1.5}
@@ -184,14 +188,24 @@
 <div id="gate" class="hide">
     <div class="eyebrow">Almost there</div>
     <h2>Your result is ready.</h2>
-    <p class="lede">Enter your email and it opens on the next screen. I will send you a copy so you can come back to it, and three short check-ins during your first week. You can unsubscribe any time.</p>
+    <p class="lede">Enter your email and I will send you a 6-digit code. Type the code here and your result opens. You also get a copy by email, and three short check-ins during your first week. You can unsubscribe any time.</p>
     <form id="gateForm" novalidate>
       <input type="email" id="gateEmail" name="email" placeholder="your email" autocomplete="email" required>
       <label class="check"><input type="checkbox" id="gateAge" checked> I am 18 or older, and I agree to get my result and short emails from Self-Loyalty Lab. Unsubscribe any time.</label>
       <input type="text" id="gateHp" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp">
-      <button class="cta" type="submit" id="gateBtn">Show my result</button>
+      <button class="cta" type="submit" id="gateBtn">Send my code</button>
       <p class="capmsg" id="gateMsg" role="status" aria-live="polite"></p>
       <p class="meta">Only your email and your starting point are sent. Your answers never leave this page.</p>
+    </form>
+    <form id="codeForm" class="hide" novalidate>
+      <p>I sent a 6-digit code to <strong id="codeTo"></strong>. Keep this page open while you check your inbox.</p>
+      <label for="codeBox" class="codelab">Your code</label>
+      <input type="text" id="codeBox" inputmode="numeric" autocomplete="one-time-code" maxlength="9" required>
+      <button class="cta" type="submit" id="codeBtn">Show my result</button>
+      <p id="codeMsg" role="status" aria-live="polite"></p>
+      <p class="meta">Not there after two minutes? Check Spam and Promotions.</p>
+      <button type="button" class="plain" id="codeAgain">Send a new code</button>
+      <button type="button" class="plain" id="codeBack">Use a different email</button>
     </form>
   </div>
 
@@ -348,6 +362,10 @@
   function askAboutEmail(d) {
     var input = document.getElementById("gateEmail"), btn = document.getElementById("gateBtn"), msg = document.getElementById("gateMsg");
     btn.disabled = false;
+    if (d.why === "many") {
+      msg.textContent = "You've asked for a few codes already. Check Spam and Promotions, or use another email.";
+      return;
+    }
     if (d.why !== "typo") {
       msg.textContent = "That address can't receive email. Please check the part after the @.";
       input.focus();
@@ -363,6 +381,41 @@
       msg.appendChild(b);
     });
     msg.querySelector("button").focus();
+  }
+
+  /* She types the code from her email. Only then does the result open. */
+  function askForCode(note, email, proceed){
+    var gate = document.getElementById('gateForm'), form = document.getElementById('codeForm');
+    var box = document.getElementById('codeBox'), btn = document.getElementById('codeBtn'), msg = document.getElementById('codeMsg');
+    document.getElementById('codeTo').textContent = email;
+    document.getElementById('gateMsg').textContent = '';
+    document.getElementById('gateBtn').disabled = false;
+    gate.classList.add('hide');
+    form.classList.remove('hide');
+    box.value = ''; msg.textContent = ''; btn.disabled = false; box.focus();
+
+    function back(){ form.classList.add('hide'); gate.classList.remove('hide'); }
+    document.getElementById('codeBack').onclick = function(){ back(); document.getElementById('gateEmail').focus(); };
+    document.getElementById('codeAgain').onclick = function(){ back(); document.getElementById('gateBtn').click(); };
+    form.onsubmit = function(e){
+      e.preventDefault();
+      if(box.value.replace(/\D/g, '').length !== 6){ msg.textContent = 'Please type the 6 numbers from the email.'; return; }
+      btn.disabled = true;
+      msg.textContent = 'One moment...';
+      fetch(CAPTURE_URL + '/code', {
+        method:'POST',
+        headers:{'Content-Type':'application/x-www-form-urlencoded'},
+        body: new URLSearchParams({note: note, code: box.value}).toString()
+      }).then(function(r){ return r.json(); }).then(function(d){
+        if(d.ok){ proceed(); return; }
+        btn.disabled = false;
+        msg.textContent = d.why === 'old' ? 'That code has expired. Tap "Send a new code" below.'
+          : "That code doesn't match. Please check it and try again.";
+      }).catch(function(){
+        btn.disabled = false;
+        msg.textContent = "I couldn't check that. Please try again in a moment.";
+      });
+    };
   }
 
   function wireGate(){
@@ -391,6 +444,7 @@
       body.set('email', email);
       body.set('result', pending.top);
       body.set('checkins', '1');
+      body.set('verify', '1');
       if(sureOf === email){ body.set('sure', '1'); }
       body.set('hp', '');
 
@@ -399,6 +453,7 @@
         render(pending.top, pending.second, pending.close, pending.grand, pending.totals);
       }
 
+      var slow = setTimeout(function(){ msg.textContent = 'Still working. This can take up to a minute.'; }, 6000);
       fetch(CAPTURE_URL, {
         method:'POST',
         headers:{'Content-Type':'application/x-www-form-urlencoded'},
@@ -406,12 +461,14 @@
       }).then(function(r){
         return r.json().catch(function(){ return {ok:false}; });
       }).then(function(d){
-        if(d.why){ askAboutEmail(d); return; }
-        // Show the result whether or not the send succeeded. She has done her
-        // part; a failed send is my problem to chase from the logs, not a
-        // reason to withhold what she answered fifteen questions for.
+        clearTimeout(slow);
+        // "mail" means the email service failed on my side. She answered
+        // fifteen questions, so she still gets her result.
+        if(d.why && d.why !== 'mail'){ askAboutEmail(d); return; }
+        if(d.note){ askForCode(d.note, email, proceed); return; }
         proceed();
       }).catch(function(){
+        clearTimeout(slow);
         proceed();
       });
     });
