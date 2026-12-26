@@ -30,8 +30,18 @@ var SLL_COHORT = {
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", f); else f();
   }
 
+  /* The real time left until enrollment closes. The same for everyone, and it never restarts. */
+  function countdown() {
+    if (state !== "open") return;
+    var m = Math.max(0, Math.ceil((Date.parse(c.closes) - Date.now()) / 60000));
+    if (!m) { if (!q) location.reload(); return; }
+    var d = Math.floor(m / 1440), h = Math.floor(m % 1440 / 60), t = "Closes in " + (d ? d + "d " : "") + (d || h ? h + "h " : "") + m % 60 + "m";
+    document.querySelectorAll("[data-countdown]").forEach(function (e) { e.textContent = t; });
+  }
+
   /* Cohort page: put the right links on the buttons. */
   if (where === "page") ready(function () {
+    countdown(); setInterval(countdown, 30000);
     ["card", "gcash"].forEach(function (k) {
       document.querySelectorAll("[data-join=" + k + "]").forEach(function (a) {
         if (c[k]) a.href = c[k];
@@ -61,15 +71,15 @@ var SLL_COHORT = {
     popup();
   });
 
-  /* The pop-up waits until she has scrolled past every product, has been here
+  /* The pop-up waits until she has read the first part of the page, has been here
      20 seconds, and has stopped scrolling. It never opens over a pay button,
      and never after she taps a pay button, the free assessment or the 2AM Card.
-     Shown once per visitor. */
+     Once she closes it, it stays away for 3 days. */
   function popup() {
     var KEY = "sll_cohort_seen", mark = document.querySelector("[data-cohort-trigger]");
     var began = Date.now(), wait = q ? 0 : 20000, done = false, t;
     if (!mark) return;
-    try { if (!q && Date.now() - Number(localStorage.getItem(KEY) || 0) < 2592e6) return; } catch (e) {}
+    try { if (!q && Date.now() - Number(localStorage.getItem(KEY) || 0) < 2592e5) return; } catch (e) {}
     function stop() { done = true; clearTimeout(t); removeEventListener("scroll", later); }
     function later() { clearTimeout(t); t = setTimeout(check, 900); }
     function check() {
@@ -110,7 +120,7 @@ var SLL_COHORT = {
       '<button class="x" type="button" aria-label="Close">\u00D7</button>' +
       '<div class="in"><div class="k">Founding Cohort \u00B7 Enrollment closes January 2</div>' +
       '<div class="t" id="sllct">Ten weeks inside The Self-Loyalty Lab System\u2122</div>' +
-      '<div class="pr"><em>Full System <s>\u20B16,099</s></em><b>\u20B1999</b><span>You save \u20B15,100</span></div>' +
+      '<div class="pr"><b>\u20B1999</b><span data-countdown>Closes January 2</span><em>After January 2, the full System is \u20B16,099</em></div>' +
       '<p>The price is low because you practice, follow strict rules, and tell me honestly how it went.</p>' +
       '<p class="h">Already inside:</p><ul>' +
       '<li>The Boyfriend Boundary Guide\u2122 and The Self-Return Guide\u2122</li>' +
@@ -121,6 +131,7 @@ var SLL_COHORT = {
       '<a class="go" href="' + PAGE + '">See how it works</a>' +
       '<button class="n" type="button">No thanks</button></div></div>';
     document.body.appendChild(d);
+    countdown();
     var x = d.querySelector(".x"), f = d.querySelectorAll("a,button");
     function seen() { try { if (!q) localStorage.setItem(KEY, String(Date.now())); } catch (e) {} }
     function close() { seen(); d.remove(); document.removeEventListener("keydown", key); if (last && last.focus) last.focus(); }

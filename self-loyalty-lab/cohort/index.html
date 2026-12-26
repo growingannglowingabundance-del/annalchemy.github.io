@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Playfair+Display:wght@500;600&display=swap">
 <meta name="robots" content="noindex">
-<script src="/self-loyalty-lab/cohort/cohort.js" data-show="page"></script>
+<script src="/self-loyalty-lab/cohort/cohort.js?v=3" data-show="page"></script>
 <style>
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;background:#FBF7F0;color:#2E1A2A;font:400 20px/1.6 Newsreader,Georgia,serif;-webkit-font-smoothing:antialiased}
@@ -38,6 +38,7 @@ footer{background:#5E2A53;color:#F0E3EC;padding:34px 0;font:400 14px/1.7 Archivo
 .hero{padding:84px 0 78px}.hero .g{display:grid;grid-template-columns:1.25fr 1fr;gap:60px;align-items:start}
 .hero .lead{font-size:23px;line-height:1.5;margin:24px 0 30px}.price{font:600 62px/1 "Playfair Display",Georgia,serif;color:#FBF7F0;margin:0 0 6px}
 .was{font:500 17px/1.4 Archivo,sans-serif;color:#C7A5BF;margin-bottom:8px}
+.offer{max-width:540px}.offer>div{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:18px 20px}.offer .now{border:2px solid #E3C4DC;background:#2E1A2A}.offer .now strong{display:block;font:600 18px/1.35 Archivo,sans-serif}.offer .now span{display:block;font:500 15px/1.45 Archivo,sans-serif;color:#E3C4DC;font-variant-numeric:tabular-nums}.offer .now b{font:600 46px/1 "Playfair Display",Georgia,serif;color:#FBF7F0}.offer .then{border:1px solid #6E5C68;margin-top:8px;font:400 15px/1.45 Archivo,sans-serif;color:#C7A5BF}.offer .then b{font:600 18px/1.2 Archivo,sans-serif}[data-cohort=closed] .offer .now{display:none}
 .rule{border:1px solid #C7A5BF;padding:32px 30px}.rule h2{font-size:27px;margin-bottom:16px}.rule p:last-child{margin:0}
 .days{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin:22px 0 12px}.days i{display:block;height:34px;border:1px solid #A08FA0}.days i.f{background:#E3C4DC;border-color:#E3C4DC}
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:34px;margin-top:38px}.steps div{border-top:2px solid #5E2A53;padding-top:20px}.steps p{margin:10px 0 0;font-size:18px}
@@ -63,8 +64,11 @@ details{border-top:1px solid #E2D6DF;padding:20px 0}details:last-of-type{border-
   <div>
     <h1>You know better. Now practice it for ten weeks.</h1>
     <p class="lead">The Founding Cohort is a view-only version of The Self-Loyalty Lab System™. You do a small practice each day and tell me honestly how it went.</p>
-    <div class="was">Full System <s>₱6,099</s></div><div class="price">₱999</div>
-    <p style="margin:10px 0 6px"><strong>You save ₱5,100,</strong> because you're giving me your commitment and your feedback.</p>
+    <div class="offer">
+      <div class="now"><div><strong>Founding Cohort</strong><span data-countdown>Closes January 2, 11:59 PM Manila time</span></div><b>₱999</b></div>
+      <div class="then"><div>After January 2, the full System</div><b>₱6,099</b></div>
+    </div>
+    <p style="margin:14px 0 6px">The price is low because you're giving me your commitment and your feedback.</p>
     <p class="small">One payment.<span class="only-open"> Enrollment closes January 2, 2027, 11:59 PM Manila time.</span></p>
     <p style="margin-top:18px"><strong>Strict rule:</strong> 5 check-ins every week for 8 weeks, or your access ends with no refund.</p>
     <div class="join">
