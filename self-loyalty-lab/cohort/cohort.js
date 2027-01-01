@@ -33,15 +33,17 @@ var SLL_COHORT = {
   /* The real time left until enrollment closes. The same for everyone, and it never restarts. */
   function countdown() {
     if (state !== "open") return;
-    var m = Math.max(0, Math.ceil((Date.parse(c.closes) - Date.now()) / 60000));
-    if (!m) { if (!q) location.reload(); return; }
-    var d = Math.floor(m / 1440), h = Math.floor(m % 1440 / 60), t = "Closes in " + (d ? d + "d " : "") + (d || h ? h + "h " : "") + m % 60 + "m";
-    document.querySelectorAll("[data-countdown]").forEach(function (e) { e.textContent = t; });
+    var s = Math.max(0, Math.ceil((Date.parse(c.closes) - Date.now()) / 1000));
+    if (!s) { if (!q) location.reload(); return; }
+    var d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60);
+    function two(n) { return (n < 10 ? "0" : "") + n; }
+    var t = "Closes in " + (d ? d + "d " : "") + (d || h ? h + "h " : "") + two(m) + "m " + two(s % 60) + "s";
+    document.querySelectorAll("[data-countdown]").forEach(function (e) { e.style.fontVariantNumeric = "tabular-nums"; e.textContent = t; });
   }
 
   /* Cohort page: put the right links on the buttons. */
   if (where === "page") ready(function () {
-    countdown(); setInterval(countdown, 30000);
+    countdown(); setInterval(countdown, 1000);
     ["card", "gcash"].forEach(function (k) {
       document.querySelectorAll("[data-join=" + k + "]").forEach(function (a) {
         if (c[k]) a.href = c[k];
@@ -58,7 +60,7 @@ var SLL_COHORT = {
     var n = document.querySelector("[data-cohort-note]");
     if (!n) return;
     n.setAttribute("style", "border-top:1px solid #3B303A;padding-top:20px;font-size:17px;line-height:1.6;color:#DCCBD7");
-    n.innerHTML = '<strong style="font-weight:500;color:#FBF7F0">Not ready for \u20B16,099?</strong> The Founding Cohort is \u20B1999. It is view-only, lasts 10 weeks and has strict rules. Enrollment closes January 2, 11:59 PM Manila time. <a href="' + PAGE + '" style="color:#E3C4DC">Read the rules</a>';
+    n.innerHTML = '<strong style="font-weight:500;color:#FBF7F0">Not ready for \u20B16,099?</strong> The Self-Loyalty Lab System\u2122 Founding Cohort is \u20B1999. It is view-only, lasts 10 weeks and has strict rules. Enrollment closes January 2, 11:59 PM Manila time. <a href="' + PAGE + '" style="color:#E3C4DC">Read the rules</a>';
   });
 
   /* Homepage: one slim bar at the top, plus one pop-up later on. */
@@ -66,7 +68,7 @@ var SLL_COHORT = {
     var b = document.createElement("div");
     b.setAttribute("data-rv-skip", "");
     b.setAttribute("style", "background:#E3C4DC;color:#2E1A2A;font:500 15px/1.5 Archivo,sans-serif;text-align:center;padding:11px 20px");
-    b.innerHTML = 'Founding Cohort: 10 strict weeks, view-only, \u20B1999. Closes January 2. <a href="' + PAGE + '" style="color:#5E2A53;font-weight:700;white-space:nowrap">Read the rules</a>';
+    b.innerHTML = 'The Self-Loyalty Lab System\u2122 Founding Cohort: 10 strict weeks, view-only, \u20B1999. Closes January 2. <a href="' + PAGE + '" style="color:#5E2A53;font-weight:700;white-space:nowrap">Read the rules</a>';
     document.body.insertBefore(b, document.body.firstChild);
     popup();
   });
@@ -118,8 +120,8 @@ var SLL_COHORT = {
       '#sllc a:focus-visible,#sllc button:focus-visible{outline:2px solid #5E2A53;outline-offset:2px}</style>' +
       '<div class="b" role="dialog" aria-modal="true" aria-labelledby="sllct">' +
       '<button class="x" type="button" aria-label="Close">\u00D7</button>' +
-      '<div class="in"><div class="k">Founding Cohort \u00B7 Enrollment closes January 2</div>' +
-      '<div class="t" id="sllct">Ten weeks inside The Self-Loyalty Lab System\u2122</div>' +
+      '<div class="in"><div class="k">The Self-Loyalty Lab System\u2122 Founding Cohort</div>' +
+      '<div class="t" id="sllct">Ten weeks of practice inside the System</div>' +
       '<div class="pr"><b>\u20B1999</b><span data-countdown>Closes January 2</span><em>After January 2, the full System is \u20B16,099</em></div>' +
       '<p>The price is low because you practice, follow strict rules, and tell me honestly how it went.</p>' +
       '<p class="h">Already inside:</p><ul>' +
@@ -132,9 +134,10 @@ var SLL_COHORT = {
       '<button class="n" type="button">No thanks</button></div></div>';
     document.body.appendChild(d);
     countdown();
+    var tick = setInterval(countdown, 1000);
     var x = d.querySelector(".x"), f = d.querySelectorAll("a,button");
     function seen() { try { if (!q) localStorage.setItem(KEY, String(Date.now())); } catch (e) {} }
-    function close() { seen(); d.remove(); document.removeEventListener("keydown", key); if (last && last.focus) last.focus(); }
+    function close() { seen(); clearInterval(tick); d.remove(); document.removeEventListener("keydown", key); if (last && last.focus) last.focus(); }
     function key(e) {
       if (e.key === "Escape") close();
       if (e.key !== "Tab") return;
