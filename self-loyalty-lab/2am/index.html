@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Your First Self-Loyalty Reset™ · The 2AM Card™ | Self-Loyalty Lab</title>
-<meta name="description" content="Fifteen minutes, done before bed. Decide now, while you are calm, what you will do in your hardest moment. Free to fill in, and nothing you type is stored.">
+<meta name="description" content="Fifteen minutes, done before bed. Decide now, while you are calm, what you will do in your hardest moment. Free. Enter your email to open it. What you write in your card is never stored.">
 <meta property="og:title" content="The 2AM Card™ · Self-Loyalty Lab">
 <meta property="og:description" content="Decide now, while you are calm. A free card for the moment you most want to text him, or give in to keep the peace.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -409,7 +409,23 @@
     a { color: #000; }
   }
   #gEmail{display:block;width:100%;box-sizing:border-box;font:400 17px/1.4 Archivo,Arial,sans-serif;color:#171417;background:#fff;border:1px solid #6E5C68;border-radius:0;padding:14px 16px;margin:0 0 16px}
+  /* Email first: the card stays closed until she gives her email. */
+  .locked #tool, html:not(.locked) #entry { display: none; }
+  #entry { margin-top: 2.5rem; }
+  #entry .field { margin: 0 0 1rem; }
+  #entry .primary { width: 100%; }
+  #entry .now { border-top: 1px solid var(--rule); padding-top: 1rem; margin: 1.25rem 0 0; }
+  #entry .plain { border: 0; background: none; color: var(--plum); text-decoration: underline; text-underline-offset: 4px; padding: 0.75rem 1rem 0.75rem 0; }
+  #cBox { letter-spacing: .3em; font-size: 24px !important; }
+  #eEmail,#cBox{display:block;width:100%;box-sizing:border-box;font:400 17px/1.4 Archivo,Arial,sans-serif;color:#171417;background:#fff;border:1px solid #6E5C68;border-radius:0;padding:14px 16px}
 </style>
+<script>
+  (function () {
+    var open = false;
+    try { open = localStorage.getItem("sll_2am_open") === "1"; } catch (e) {}
+    if (!open) { document.documentElement.className = "locked"; }
+  })();
+</script>
 </head>
 <body>
 <main class="page">
@@ -441,12 +457,41 @@
       </li>
     </ol>
 
-    <p class="quiet">Free to fill in. Nothing you type is stored. If you want it printed or sent to your inbox, I ask for your email at the end, and your card is emailed once, to you, and not kept.</p>
+    <p class="quiet">It's free. What you write in your card is never stored. If you ask me to email it, it goes to you once, and I don't keep a copy.</p>
   </header>
 
+  <section class="checkin no-print" id="entry" aria-labelledby="entry-heading">
+    <h2 id="entry-heading">Where should I reach you?</h2>
+    <p>Enter your email and I'll send you a 6-digit code. Type it here and your 2AM Card opens. You only need to do this once on this phone or computer.</p>
+    <div id="eAsk">
+    <div class="field">
+      <label for="eEmail">Your email</label>
+      <input type="email" id="eEmail" autocomplete="email" inputmode="email">
+    </div>
+    <label class="ci-check"><input type="checkbox" id="eAgree"> I am 18 or older, and I agree to get short emails from Self-Loyalty Lab. Unsubscribe any time.</label>
+    <input type="text" id="eHp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+    <button type="button" class="primary" id="eBtn">Send my code</button>
+    <p class="status" id="eMsg" role="status" aria-live="polite"></p>
+    </div>
+    <div id="cAsk" hidden>
+      <p>I sent a 6-digit code to <strong id="cTo"></strong>. Keep this page open while you check your inbox. If it isn't there, look in Spam or Promotions.</p>
+      <div class="field">
+        <label for="cBox">Your code</label>
+        <input type="text" id="cBox" inputmode="numeric" autocomplete="one-time-code" maxlength="9">
+      </div>
+      <button type="button" class="primary" id="cBtn">Open my 2AM Card</button>
+      <p class="status" id="cMsg" role="status" aria-live="polite"></p>
+      <button type="button" class="plain" id="cAgain">Send a new code</button>
+      <button type="button" class="plain" id="cBack">Use a different email</button>
+    </div>
+    <p class="now"><strong>About to message him right now?</strong> Set a timer for twenty minutes first. You can still decide after.</p>
+    <p style="margin:0.75rem 0 0"><strong>Not safe?</strong> The numbers are just below. You don't need to enter anything.</p>
+  </section>
+
+  <div id="tool">
   <section class="card-title" aria-labelledby="card-heading">
     <p class="kicker">The 2AM Card™</p>
-    <h2 id="card-heading">Decide now, while you are calm.</h2>
+    <h2 id="card-heading" tabindex="-1" style="outline:none">Decide now, while you are calm.</h2>
     <p>The moment you will need this is the moment your judgment is worst. That is not a weakness in you. It is what wanting someone, or fearing their disappointment, does to a brain at 2am.</p>
     <p>So it gets decided in advance, in daylight, by the version of you who can think.</p>
   </section>
@@ -582,6 +627,8 @@
     <p class="status" id="gMsg" role="status" aria-live="polite"></p>
   </section>
 
+  </div>
+
   <aside class="safety" aria-labelledby="safety-heading">
     <h2 id="safety-heading">If this has stopped being about heartbreak</h2>
     <p>If you are frightened, if you are being controlled, or if you are not safe, this card is not the right tool and neither are my guides. That is a safety situation and it needs different help.</p>
@@ -592,7 +639,7 @@
       <li><a href="tel:+639209071717">0920 907 1717 (Smart)</a> &middot; <a href="tel:+639667255961">0966 725 5961 (Globe)</a><br>PNP Women and Children Protection Center</li>
       <li><strong>Your barangay VAW Desk</strong></li>
     </ul>
-    <p><strong>Outside the Philippines,</strong> your local emergency number, or a domestic violence hotline in your country.</p>
+    <p><strong>Outside the Philippines,</strong> your local emergency number, or a domestic violence or crisis hotline in your country.</p>
     <p style="margin:0">You are not overreacting by calling. You do not have to be sure first.</p>
   </aside>
 
@@ -686,9 +733,11 @@
       }
     });
 
-    // Print and email both need her email first. Once she has given it in
-    // this visit, print opens straight away. The safety box is never gated.
-    var unlocked = false, pending = null;
+    // She gives her email before the card opens, so printing opens straight
+    // away. Her email is kept only until she leaves the page, so "Email me my
+    // card" doesn't ask twice. The safety box is never gated.
+    var root = document.documentElement;
+    var unlocked = root.className !== "locked", pending = null, myEmail = "";
     var gate = document.getElementById("gate");
     function openGate(next) {
       pending = next;
@@ -701,16 +750,26 @@
     });
     document.getElementById("emailBtn").addEventListener("click", function () {
       openGate("email");
+      if (myEmail) {
+        document.getElementById("gEmail").value = myEmail;
+        document.getElementById("gAge").checked = true;
+        document.getElementById("gConsent").checked = true;
+        document.getElementById("gBtn").click();
+      }
     });
     var CARD_URL = "https://fulfil.annalchemy.org/hooks/card";
   /* The site checks that the address can receive email. If it looks mistyped,
      she can take the suggestion in one tap, or say her spelling is right. */
   var sureOf = "";
-  function askAboutEmail(d) {
-    var input = document.getElementById("gEmail"), btn = document.getElementById("gBtn"), msg = document.getElementById("gMsg");
+  function askAboutEmail(d, k) {
+    var input = document.getElementById(k + "Email"), btn = document.getElementById(k + "Btn"), msg = document.getElementById(k + "Msg");
     btn.disabled = false;
+    if (d.why === "many") {
+      msg.textContent = "You've asked for a few codes already. Check Spam and Promotions, or use another email.";
+      return;
+    }
     if (d.why !== "typo") {
-      msg.textContent = "That address can't receive email. Please check the part after the @.";
+      msg.textContent = "That address can't receive email. Please check it, or use another one.";
       input.focus();
       return;
     }
@@ -725,6 +784,103 @@
     });
     msg.querySelector("button").focus();
   }
+    function openCard() {
+      if (root.className !== "locked") { return; }
+      unlocked = true;
+      root.className = "";
+      try { localStorage.setItem("sll_2am_open", "1"); } catch (e) {}
+      var h = document.getElementById("card-heading");
+      h.scrollIntoView({block: "center"});
+      h.focus({preventScroll: true});
+    }
+    /* She has to type the code from her inbox, so a wrong, fake or dead address
+       never opens the card. The note is signed by the site. It waits in this tab
+       only, in case her phone reloads the page while she checks her email. */
+    var CODE_URL = "https://fulfil.annalchemy.org/hooks/start", NOTE = "sll_2am_note";
+    function el(id) { return document.getElementById(id); }
+    function keep(v) {
+      try { if (v) { sessionStorage.setItem(NOTE, JSON.stringify(v)); } else { sessionStorage.removeItem(NOTE); } } catch (e) {}
+    }
+    function post(url, data) {
+      return fetch(url, {
+        method: "POST",
+        headers: {"Content-Type": "application/x-www-form-urlencoded"},
+        body: new URLSearchParams(data).toString()
+      }).then(function (r) { return r.json(); });
+    }
+    function enter(box, btn) {
+      el(box).addEventListener("keydown", function (e) { if (e.key === "Enter") { el(btn).click(); } });
+    }
+    enter("eEmail", "eBtn"); enter("cBox", "cBtn");
+
+    var note = "";
+    function askForCode(v, quiet) {
+      note = v.note; myEmail = v.email;
+      el("eAsk").hidden = true; el("cAsk").hidden = false;
+      el("cTo").textContent = v.email; el("cBox").value = ""; el("cMsg").textContent = ""; el("eMsg").textContent = "";
+      if (!quiet) { el("cBox").focus(); }
+    }
+    function askForEmail() {
+      keep(null); myEmail = "";
+      el("cAsk").hidden = true; el("eAsk").hidden = false; el("eBtn").disabled = false;
+    }
+    try {
+      var waiting = JSON.parse(sessionStorage.getItem(NOTE) || "null");
+      if (waiting && root.className === "locked" && Date.now() - waiting.at < 18e5) {
+        el("eEmail").value = waiting.email; el("eAgree").checked = true;
+        askForCode(waiting, true);
+      }
+    } catch (e) {}
+
+    el("eBtn").addEventListener("click", function () {
+      var msg = el("eMsg"), btn = this;
+      if (el("eHp").value.trim()) { return; }
+      var email = el("eEmail").value.trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+        msg.textContent = "That address doesn't look right. Please check it.";
+        el("eEmail").focus();
+        return;
+      }
+      if (!el("eAgree").checked) {
+        msg.textContent = "Please tick the box first.";
+        return;
+      }
+      btn.disabled = true;
+      msg.textContent = "One moment...";
+      var data = {email: email, result: "CARD", verify: "1", hp: ""};
+      if (sureOf === email) { data.sure = "1"; }
+      post(CODE_URL, data).catch(function () { return {}; }).then(function (d) {
+        btn.disabled = false;
+        if (d.ok && d.note) {
+          var v = {note: d.note, email: email, at: Date.now()};
+          keep(v); askForCode(v);
+        } else if (d.why === "typo" || d.why === "dead" || d.why === "many") {
+          askAboutEmail(d, "e");
+        } else {
+          msg.textContent = "I couldn't send your code just now. That's on my side, not yours. Please try again in a few minutes.";
+        }
+      });
+    });
+    el("cBack").addEventListener("click", function () { askForEmail(); el("eEmail").focus(); });
+    el("cAgain").addEventListener("click", function () { askForEmail(); el("eBtn").click(); });
+    el("cBtn").addEventListener("click", function () {
+      var msg = el("cMsg"), btn = this;
+      if (el("cBox").value.replace(/\D/g, "").length !== 6) {
+        msg.textContent = "Please type the 6 numbers from the email.";
+        return;
+      }
+      btn.disabled = true;
+      msg.textContent = "One moment...";
+      post(CODE_URL + "/code", {note: note, code: el("cBox").value}).then(function (d) {
+        btn.disabled = false;
+        if (d.ok) { keep(null); openCard(); return; }
+        msg.textContent = d.why === "old" ? "That code has expired. Tap \u201CSend a new code\u201D below."
+          : "That code doesn't match. Please check it and try again.";
+      }).catch(function () {
+        btn.disabled = false;
+        msg.textContent = "I couldn't check that. Please try again in a moment.";
+      });
+    });
     document.getElementById("gBtn").addEventListener("click", function () {
       var msg = document.getElementById("gMsg");
       var btn = this;
@@ -760,7 +916,7 @@
       }).then(function (d) {
         btn.disabled = false;
         if (d && d.why) {
-          askAboutEmail(d);
+          askAboutEmail(d, "g");
         } else if (d && d.ok) {
           unlocked = true;
           msg.textContent = "Sent. Check your inbox, and Promotions or spam if it is not there in a few minutes.";
